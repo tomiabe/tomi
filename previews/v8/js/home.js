@@ -85,7 +85,7 @@
         }
         emailCopyStatus.textContent = "Email copied to clipboard";
         emailCopyButton.setAttribute("aria-label", "Email copied to clipboard");
-        if (icon) icon.className = "ph ph-check";
+        if (icon) icon.className = "ph-fill ph-check";
       } catch (error) {
         emailCopyStatus.textContent = "Could not copy email. Select the address to copy it.";
         emailCopyButton.setAttribute("aria-label", emailCopyStatus.textContent);
@@ -94,7 +94,7 @@
       emailCopyTimer = window.setTimeout(function () {
         emailCopyStatus.textContent = "";
         emailCopyButton.setAttribute("aria-label", emailCopyLabel);
-        if (icon) icon.className = "ph ph-copy";
+        if (icon) icon.className = "ph-fill ph-copy";
       }, 2200);
     });
   }
@@ -138,10 +138,10 @@
   });
 
   // Mark the active navigation item.
-  var currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  var currentPath = window.location.pathname.replace(/\/+$/, "") || "/previews/v8/";
   document.querySelectorAll(".nav-links a[data-room-link]").forEach(function (link) {
     var href = link.getAttribute("href") || "";
-    var linkPath = href.replace(/^https?:\/\/[^/]+/i, "").replace(/\/+$/, "") || "/";
+    var linkPath = href.replace(/^https?:\/\/[^/]+/i, "").replace(/\/+$/, "") || "/previews/v8/";
     if (linkPath === currentPath) link.setAttribute("aria-current", "page");
   });
 
