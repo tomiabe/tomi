@@ -6,9 +6,8 @@ These are public, unlisted snapshots for comparing older versions. The preview n
 | --- | --- |
 | V2 | Root of branch `v2` at `d5b28ec2` |
 | V3 | `archive/old` in branch `v2` at `d5b28ec2` |
-| V4 | Branch `backup/readable-changes-2026-11-03-tomi` at `e69062d0` |
 | V5 | Branch `dope/pilot` at `d671cd51`, rebuilt from source |
-| V6 | Branch `ara/agent/repo-engineer-for-tomiabe-tomi-b28f449e` at `1efa3e13`, rebuilt from source |
 | V7 | Previous production `main` at `10d71e94` |
+| V8 | The inbox-inspired redesign at `521ad3b9`, also preserved on branch `v8` |
 
 Preview copies have path adjustments for their subdirectories. The React previews are static builds and do not include the old editing backend or environment files. Directories for their known client-side routes contain the same entry page so refreshes work on GitHub Pages.

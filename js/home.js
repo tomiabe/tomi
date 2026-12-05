@@ -2,7 +2,7 @@
   "use strict";
 
   var root = document.documentElement;
-  if (window.Lenis && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (window.Lenis) {
     new window.Lenis({ autoRaf: true, anchors: true });
   }
   var themeKey = "tomi-home-theme";
@@ -144,6 +144,24 @@
     var linkPath = href.replace(/^https?:\/\/[^/]+/i, "").replace(/\/+$/, "") || "/";
     if (linkPath === currentPath) link.setAttribute("aria-current", "page");
   });
+
+  // Expose the live time as a polite status region.
+  var localTime = document.querySelector(".local-time");
+  if (localTime) {
+    localTime.setAttribute("role", "status");
+    localTime.setAttribute("aria-live", "polite");
+  }
+
+  // Keep theme buttons in sync with the active theme.
+  function syncThemePressed() {
+    var active = document.documentElement.dataset.theme;
+    document.querySelectorAll(".theme-controls button[data-theme-choice]").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.themeChoice === active));
+    });
+  }
+  syncThemePressed();
+  var themeObserver = new MutationObserver(syncThemePressed);
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   function escapeHtml(value) {
     return String(value == null ? "" : value)
