@@ -22,7 +22,7 @@ jobs:
           python3 tools/build-search-index.py
           mkdir -p _site
           cp index.html CNAME robots.txt sitemap.xml favicon.png apple-touch-icon.png _site/
-          cp -R assets content css js me career work studio journal photos logo connect ask _site/
+          cp -R assets content css js me career work studio journal photos logo connect ask previews _site/
       - name: Publish production site
         uses: JamesIves/github-pages-deploy-action@v4
         with:
