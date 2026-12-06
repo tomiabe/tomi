@@ -139,8 +139,9 @@
 
   if (paths.length) activity.onNewEvent(trigger);
 
-  var baseFigurePath = document.querySelector("[data-logo-base] path");
-  var rippleFigurePath = document.querySelector("[data-logo-ripple] path");
+  function initLogoFigures(scope) {
+  var baseFigurePath = scope.querySelector("[data-logo-base] path");
+  var rippleFigurePath = scope.querySelector("[data-logo-ripple] path");
   if (baseFigurePath) baseFigurePath.setAttribute("d", baseData);
 
   if (rippleFigurePath) {
@@ -182,6 +183,10 @@
       rippleFigurePath.setAttribute("d", ripplePath(0.5, 0.2, FIGURE_AMPLITUDE));
     }
   }
+
+  }
+  window.TOMI_INIT_FIGURES = initLogoFigures;
+  initLogoFigures(document);
 
   activity.start();
 })();
