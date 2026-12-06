@@ -7,7 +7,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "python3 tools/build-search-index.py",
-    "lint": "node --check js/home.js && node --check js/portfolio-shell.js"
+    "lint": "node --check js/home.js && node --check js/home-current.js && node --check js/nav-mark.js && node --check js/photos.js && node --check js/portfolio-shell.js"
   },
   "dependencies": {
     "@phosphor-icons/web": "^2.1.2",
