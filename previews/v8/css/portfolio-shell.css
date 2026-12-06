@@ -19,3 +19,30 @@
 @media(hover:hover){.nav-links a:hover,.search-trigger:hover,.theme-controls button:hover,.icon-button:hover,.explorer-item:hover,.more-menu a:hover,.search-results a:hover,.ask-suggestions button:hover{background:var(--active);color:var(--ink)}.button-primary:hover{background:var(--muted);border-color:var(--muted)}.button-secondary:hover{background:var(--canvas);color:var(--ink)}.social-cards a:hover{background:var(--canvas);border-color:var(--muted)}}
 @media(prefers-reduced-motion:no-preference){@keyframes surface-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}.search-dialog[open],.photo-viewer[open],.more-menu:not([hidden]){animation:surface-in 180ms var(--ease)}.explorer-layout[data-mobile-view=detail] .explorer-reader{animation:surface-in 220ms var(--ease)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Field focus stays on the existing border, with no extra outer ring. */
+.search-input:focus-visible{outline:2px solid transparent;outline-offset:-2px;border:2px solid var(--ink);padding:9px 11px}
+.ask-form:focus-within{border:2px solid var(--ink);padding:7px}
+.ask-form input:focus-visible{outline:2px solid transparent;outline-offset:-2px}
+@media(forced-colors:active){.search-input:focus-visible,.ask-form input:focus-visible{outline:2px solid Highlight;outline-offset:2px}}
+.local-time{justify-content:flex-start;gap:8px}
+.studio-project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.studio-project{display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);border-radius:12px}
+.project-heading{justify-content:flex-start;flex-wrap:wrap;gap:6px 12px}
+.project-heading h3{margin:0}.project-heading span{font-size:13px}
+.studio-project p{margin:12px 0 16px}.studio-project>a{margin-top:auto;align-self:flex-start}
+.explorer-empty{display:flex;min-height:100%;align-items:center;justify-content:center;text-align:center;color:var(--muted)}
+.explorer-empty p{margin:0}
+.photo-viewer{width:min(1100px,calc(100% - 32px));max-height:95dvh;background:transparent;border:0;border-radius:0;box-shadow:none;color:#fff;padding:16px}
+.photo-viewer::backdrop{background:rgba(0,0,0,.9)}
+.viewer-toolbar button,.viewer-stage button{background:rgba(255,255,255,.15);color:#fff}
+.photo-viewer :focus-visible{outline-color:#fff}
+@media(min-width:701px){
+  html:has(.explorer-main),body:has(.explorer-main){height:100%;overflow:hidden}
+  .site-shell:has(.explorer-main),.site-frame:has(.explorer-main){height:100dvh;min-height:0}
+  .explorer-layout{height:100dvh;min-height:0}
+  .explorer-list{position:relative;top:auto;height:100dvh;max-height:none;overflow-y:auto}
+  .explorer-reader{height:calc(100dvh - 72px);margin-top:72px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .site-frame:has(.explorer-main) .explorer-reader{padding-top:48px}
+}
+@media(max-width:700px){.studio-project-list{grid-template-columns:1fr}.photo-viewer{width:calc(100% - 16px);padding:8px}.viewer-stage{gap:4px}.viewer-stage img{max-width:calc(100% - 96px)}}
