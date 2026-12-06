@@ -3,8 +3,6 @@
 <head>
   <meta name="robots" content="noindex, nofollow, noarchive">
   <!-- Google tag (gtag.js) -->
-  
-  
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,9 +10,7 @@
   <meta name="theme-color" content="#f7f7f6" />
   <meta name="description" content="The internet home of Tomi Abe. A place for life, work, writing, photographs, and ideas in progress." />
   <title>Tomi Abe</title>
-  
   <meta name="author" content="Tomi Abe" />
-  
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Tomi Abe" />
   <meta property="og:locale" content="en_AU" />
@@ -63,6 +59,7 @@
   </script>
   <link rel="stylesheet" href="/previews/v8/assets/fonts/phosphor-fill.css" />
   <link rel="stylesheet" href="/previews/v8/css/portfolio-shell.css?v=8" />
+  <link rel="stylesheet" href="/previews/v8/css/home-current.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -106,64 +103,34 @@
       </div>
     </aside>
 
-    <main class="main-content" id="main">
-      <section class="intro" aria-labelledby="home-title">
+    <main class="main-content home-current" id="main">
+      <section class="welcome" aria-labelledby="home-title">
         <h1 id="home-title">Hello, I'm Tomi.</h1>
         <p class="identity">Human. Believer. African. Husband. Builder. Strategist.</p>
-        <p>I'm Nigerian, born in Lagos and now based in Sydney. Faith, family and curiosity shape how I see the world. My work has taken me through design, technology, strategy and the space between them.</p>
-        <p>This is my corner of the internet. A place for the work I've done, the things I'm making, the ideas I'm exploring and the moments I want to remember.</p>
-        <div class="intro-actions">
-          <a class="button button-primary" href="/previews/v8/me/">Get to know me</a>
-          <a class="button button-secondary" href="/previews/v8/work/">See selected work</a>
-        </div>
+        <p>I'm Nigerian, born in Lagos and now based in Sydney. This is a place for my work, the things I'm making and the moments I want to remember.</p>
+        <a class="inline-link" href="/previews/v8/me/">Get to know me</a>
       </section>
-
-      <section class="recent" aria-labelledby="recent-title">
-        <h2 id="recent-title">Recent</h2>
-        <p class="section-intro">A few things I have updated lately.</p>
-        <ul class="recent-list" data-recent-list>
-          <li><a href="/previews/v8/photos/"><span class="recent-room">Photos</span><span class="recent-title">Views from Sydney</span><time datetime="2026-11-24">24 Nov 2026</time></a></li>
-          <li><a href="/previews/v8/journal/tracing-my-logo/"><span class="recent-room">Journal</span><span class="recent-title">Tracing my logo</span><time datetime="2026-11-23">23 Nov 2026</time></a></li>
-          <li><a href="https://canvas.tomiabe.com" target="_blank" rel="noopener noreferrer"><span class="recent-room">Studio</span><span class="recent-title">Canvas</span><time datetime="2026-11-18">18 Nov 2026</time></a></li>
-        </ul>
+      <section class="updates" aria-labelledby="updates-title">
+        <div class="updates-heading"><div><h2 id="updates-title">Latest updates</h2><p>Recent additions from around the site.</p></div><button type="button" class="inline-link" data-updates-all aria-expanded="false">View all updates</button></div>
+        <div class="update-filters" aria-label="Filter updates"><button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Journal" aria-pressed="false">Journal</button><button type="button" data-filter="Work" aria-pressed="false">Work</button><button type="button" data-filter="Studio" aria-pressed="false">Studio</button><button type="button" data-filter="Photos" aria-pressed="false">Photos</button></div>
+        <div class="update-month" data-month><h3>November 2026</h3><ul class="update-list"><li data-room="Photos"><a href="/previews/v8/photos/"><span class="update-type">Photos</span><strong>Views from Sydney</strong><time datetime="2026-11-24">24 Nov</time></a></li><li data-room="Journal"><a href="/previews/v8/journal/tracing-my-logo/"><span class="update-type">Journal</span><strong>Tracing my logo</strong><time datetime="2026-11-23">23 Nov</time></a></li><li data-room="Studio"><a href="https://canvas.tomiabe.com" target="_blank" rel="noopener noreferrer"><span class="update-type">Studio</span><strong>Canvas</strong><time datetime="2026-11-18">18 Nov</time></a></li></ul></div>
+        <div class="update-month" data-month data-earlier hidden><h3>October 2026</h3><ul class="update-list"><li data-room="Journal"><a href="/previews/v8/journal/a-place-to-begin/"><span class="update-type">Journal</span><strong>A place to begin</strong><time datetime="2026-10-10">10 Oct</time></a></li></ul></div>
+        <p class="update-empty" data-updates-empty hidden>No updates in this category yet.</p>
       </section>
-
-      <section class="rooms" id="rooms" aria-labelledby="rooms-title">
-        <h2 id="rooms-title">The rooms</h2>
-        <p class="section-intro">Different parts of my life, gathered in one place.</p>
-        <div class="room-list">
-          <a href="/previews/v8/me/"><strong>Me</strong><span>Where I come from and what matters to me.</span></a>
-          <a href="/previews/v8/career/"><strong>Career</strong><span>The path that brought me here.</span></a>
-          <a href="/previews/v8/work/"><strong>Work</strong><span>Selected work with teams, clients and collaborators.</span></a>
-          <a href="/previews/v8/studio/"><strong>Studio</strong><span>My creative technology practice and projects in progress.</span></a>
-          <a href="/previews/v8/journal/"><strong>Journal</strong><span>Notes, essays and publication projects.</span></a>
-          <a href="/previews/v8/photos/"><strong>Photos</strong><span>Places, people and small things I notice.</span></a>
-        </div>
+      <section class="home-invitations" aria-label="More to explore">
+        <div class="home-invitation"><div><i class="ph-fill ph-briefcase" aria-hidden="true"></i><div><h2>Selected work</h2><p>Projects and collaborations across design, technology and strategy.</p></div></div><a class="button button-secondary" href="/previews/v8/work/">Explore work</a></div>
+        <div class="home-invitation"><div><i class="ph-fill ph-chat-circle-dots" aria-hidden="true"></i><div><h2>Ask about Tomi</h2><p>Have a question? Find a starting point here.</p></div></div><a class="button button-secondary" href="/previews/v8/ask/">Ask a question</a></div>
       </section>
-
-      <section class="connect" id="connect" aria-labelledby="connect-title">
-        <h2 id="connect-title">Connect</h2>
-        <p>For a conversation, a question or something we could make together, send me a note: <button class="connect-email-copy" type="button" data-copy-email="hello@tomiabe.com" aria-label="Copy hello@tomiabe.com" aria-describedby="home-email-copy-status">hello@tomiabe.com <i class="ph ph-copy" aria-hidden="true"></i></button></p>
-        <span class="copy-status" id="home-email-copy-status" role="status" aria-live="polite" data-email-status></span>
-        <div class="social-links" aria-label="Social profiles">
-          <a href="https://linkedin.com/in/tomiabe" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://instagram.com/mrtomiabe" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://x.com/mrtomiabe" target="_blank" rel="noopener noreferrer">X</a>
-          <a href="https://tomiabe.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
-          <a href="https://tomiabe.medium.com" target="_blank" rel="noopener noreferrer">Medium</a>
-          <a href="https://github.com/tomiabe" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </section>
-
-      <footer class="footer">&copy; 2026 Tomi Abe</footer>
+      <footer class="footer home-footer"><span>&copy; 2026 Tomi Abe</span><a href="/previews/v8/connect/">Connect</a></footer>
     </main>
   </div>
 
   <script defer src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-  <script defer src="/previews/v8/js/home.js?v=ce354e7b"></script>
+  <script defer src="/previews/v8/js/home.js"></script>
   <script defer src="/previews/v8/js/logo-mark.js"></script>
   <script defer src="/previews/v8/js/logo-activity.js"></script>
   <script defer src="/previews/v8/js/nav-mark.js"></script>
-  <script defer src="/previews/v8/js/portfolio-shell.js?v=ce354e7b"></script>
+  <script defer src="/previews/v8/js/portfolio-shell.js"></script>
+  <script defer src="/previews/v8/js/home-current.js"></script>
 </body>
 </html>
