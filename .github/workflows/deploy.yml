@@ -27,5 +27,7 @@ jobs:
         with:
           branch: gh-pages
           folder: _site
-          clean-exclude: pr-preview/
+          clean-exclude: |
+            pr-preview/
+            previews/v9/
           force: false
