@@ -1,0 +1,2 @@
+html { background: var(--ta-ground); }
+body { width: min(100%, 1440px); margin: 0 auto; }
