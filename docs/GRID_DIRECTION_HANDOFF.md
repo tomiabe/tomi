@@ -6,7 +6,7 @@ Verified on 9 December 2026, Australia/Sydney.
 
 Tomi is exploring a new personal website that feels editorial, deliberate, and pleasant to revisit. This current direction began with Grid Study 01, an exploration inspired by a grid design video. It was developed on Doop after earlier work on Wonder. The new direction is a separate exploration from the email and dashboard style website on v8. Do not combine those systems without discussing a specific reason with Tomi.
 
-The work is still in design. The Doop frames are drafts. The v9 branch is a live desktop preview, not the production replacement. Tomi wants to keep shaping the site page by page before promotion to main.
+The Grid Direction design was promoted to production on 9 December 2026. Earlier versions are frozen snapshots under https://tomiabe.com/archive/, with source on the `archive/v1` branch. The Doop frames remain the design reference. This document records the work up to promotion; paths written here as `/previews/v9/` moved to `/archive/v1/` at promotion, and the descriptions remain accurate for that snapshot.
 
 ## Links and locations
 
@@ -14,8 +14,8 @@ The work is still in design. The Doop frames are drafts. The v9 branch is a live
 | --- | --- |
 | Production site | https://tomiabe.com/ |
 | Repository | https://github.com/tomiabe/tomi |
-| Current design branch | https://github.com/tomiabe/tomi/tree/v9 |
-| Live desktop preview | https://tomiabe.com/previews/v9/ |
+| Archive source branch | https://github.com/tomiabe/tomi/tree/archive/v1 |
+| Archive snapshots | https://tomiabe.com/archive/ |
 | Doop canvas | https://doop.design/c/8JIRaOUSOZ |
 | Clickable Doop prototype | https://doop.design/c/8JIRaOUSOZ/proto |
 | Full current-site content and link snapshot | docs/current-site-content-2026-12-07.md |

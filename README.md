@@ -8,7 +8,7 @@ Visit: https://tomiabe.com
 
 ## Grid Direction, v9
 
-The Grid Direction design is now the production site. The design history is documented in docs/GRID_DIRECTION_HANDOFF.md, and older designs are archived as unlisted previews under https://tomiabe.com/previews/.
+The Grid Direction design is now the production site. The design history is documented in docs/GRID_DIRECTION_HANDOFF.md, and older designs are archived under https://tomiabe.com/archive/.
 
 ## Editing content
 

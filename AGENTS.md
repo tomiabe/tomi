@@ -1,33 +1,33 @@
 # Tomi Abe website, Grid Direction
 
-Read docs/GRID_DIRECTION_HANDOFF.md before making changes. The handoff records the design intent, current state, page map, deployment process, and remaining work. docs/START_HERE_PROMPT.md is a short prompt Tomi can give a new coding agent.
+Read docs/GRID_DIRECTION_HANDOFF.md for the design intent, page map, deployment process, and remaining work. docs/START_HERE_PROMPT.md is a short prompt for a new coding agent.
 
 ## Scope and source of truth
 
-- Work on the v9 branch for the new Grid Direction. The main branch is the current production site. v8 is an older email style exploration and is a separate direction.
-- The Doop canvas at https://doop.design/c/8JIRaOUSOZ is the design source of truth. The frames are drafts. The HTML in previews/v9 is a desktop snapshot of those frames, not an approved production implementation.
-- Keep the current production homepage intact until Tomi asks to promote a completed design.
-- For substantial layout changes, explore on the canvas first, edit the existing frame unless Tomi asks for a duplicate, review its screenshot, then sync the preview code.
+- `main` is the production site and the source of truth for code. Earlier versions are frozen snapshots: source on the `archive/v1` branch, static builds under `archive/v1` to `archive/v4`.
+- The Doop canvas at https://doop.design/c/8JIRaOUSOZ is the design source of truth. The frames are drafts; the HTML in `archive/v1` is a snapshot of the approved design, not a place to edit.
+- Make site changes on `main` through a branch and a pull request. Do not edit the archive snapshots.
+- For substantial layout changes, explore on the canvas first, edit the existing frame unless Tomi asks for a duplicate, then review its screenshot before changing code.
 
 ## Design rules
 
 - Use the canvas tokens and uploaded Switzer Variable and Cabinet Grotesk fonts. Keep the dark ground, paper text, fine rules, sparse grid, and restrained mint accent.
-- Desktop frames use 1440 px width and 64 px side margins. Mobile and tablet compositions have not been designed. Do not present a scaled desktop view as a finished mobile design.
-- Keep the shared logo at 25 by 26 px on desktop, matching the current website.
-- Use Tomi's real content and assets where available. New layouts are welcome, but do not restore the old site's styling or import v8 CSS into v9.
+- Desktop uses 1440 px width and 64 px side margins; tablet 834 px with 40 px margins; mobile 390 px with 24 px margins and its own composition.
+- Keep the shared logo at 25 by 26 px on desktop.
+- Use Tomi's real content and assets where available. Do not restore older site styling or import CSS from the archive snapshots.
 - Do not use em dashes, en dashes, italics, arrows on buttons or links, or eyebrow labels above headings.
-- Keep interactions, hover and focus states, reduced motion, and keyboard access in scope. Do not claim these are complete in the current preview.
+- Keep interactions, hover and focus states, reduced motion, and keyboard access in scope.
 
 ## Code and publishing
 
-- The site is static HTML, CSS, and JavaScript. The v9 preview lives in previews/v9. The preview's small navigation script is previews/v9/assets/preview.js.
-- A push to v9 that changes previews/v9 runs .github/workflows/deploy-v9.yml and publishes https://tomiabe.com/previews/v9/.
-- The preview is marked noindex. Main deploys preserve the v9 preview folder. Doop canvas edits do not sync to Git automatically.
-- Other work and journal detail pages that have not been designed in v9 may link to the current production site.
-- Before a production release, preserve the live site's analytics, canonical and social metadata, structured data, and Lenis behavior where appropriate. Remove preview noindex only from approved production pages.
+- The site is static HTML, CSS, and JavaScript rendered at deploy time by `tools/site.mjs` from the files in `content/`. Pages CMS edits those files.
+- A push to `main` runs the build and publishes production plus the `archive/v1` to `archive/v4` snapshots to gh-pages.
+- Archive snapshots are marked noindex and live under https://tomiabe.com/archive/. They are not edited; production pages carry no noindex.
+- Doop canvas edits do not sync to Git automatically.
+- Before a production release, preserve analytics, canonical and social metadata, structured data, and Lenis behavior.
 
 ## Check before reporting completion
 
 - Compare the code to the relevant Doop frame at its intended viewport.
 - Check internal links, assets, keyboard navigation, focus visibility, and representative pages in a real browser.
-- State what is still a design draft or desktop-only preview. Do not merge v9 into main without Tomi's direction.
+- State what is still a design draft.
