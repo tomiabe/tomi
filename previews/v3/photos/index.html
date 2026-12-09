@@ -1,103 +1,173 @@
-<!DOCTYPE html>
-<html lang="en" class="antialiased">
-
+<!doctype html>
+<html lang="en">
 <head>
   <meta name="robots" content="noindex, nofollow, noarchive">
   <!-- Google tag (gtag.js) -->
   
   
+
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f7f6" />
+  <meta name="description" content="Photographs by Tomi Abe of places, spaces and everyday details." />
+  <title>Photos | Tomi Abe</title>
   
-  <title>Tomi Abe | Internet Home</title>
-  <meta property="og:title" content="Tomi Abe" />
+  <meta name="author" content="Tomi Abe" />
+  
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://tomiabe.com" />
-  <meta property="og:image" content="/previews/v3/images/tomi-1-bw.jpeg" />
-  <meta property="og:description" content="Welcome to my internet home." />
   <meta property="og:site_name" content="Tomi Abe" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="/previews/v3/images/tomi-1-bw.jpeg" />
+  <meta property="og:locale" content="en_AU" />
+  <meta property="og:title" content="Photos | Tomi Abe" />
+  <meta property="og:description" content="Photographs by Tomi Abe of places, spaces and everyday details." />
+  <meta property="og:url" content="https://tomiabe.com/photos/" />
+  <meta property="og:image" content="https://tomiabe.com/assets/images/tomi-abe-bw.jpeg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="Black and white portrait of Tomi Abe" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Photos | Tomi Abe" />
+  <meta name="twitter:description" content="Photographs by Tomi Abe of places, spaces and everyday details." />
+  <meta name="twitter:image" content="https://tomiabe.com/assets/images/tomi-abe-bw.jpeg" />
+  <meta name="twitter:image:alt" content="Black and white portrait of Tomi Abe" />
   <link rel="icon" type="image/png" href="/previews/v3/favicon.png" />
-
-
-  <!-- Google Fonts Embed -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Figtree:ital,wght@0,300..900;1,300..900&family=Geist:wght@100..900&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Manrope:wght@200..800&family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Spline+Sans:wght@300..700&family=Stack+Sans+Text:wght@200..700&display=swap"
-    rel="stylesheet">
-
-  <!-- Tailwind (CDN for dev speed, but built CSS is preferred in production) -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="apple-touch-icon" href="/previews/v3/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/previews/v3/assets/fonts/phosphor.css" />
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css" />
+  <link rel="stylesheet" href="/previews/v3/css/home.css?v=20261101e" />
+  <link rel="stylesheet" href="/previews/v3/css/photos.css" />
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            apple: ['-apple-system', 'BlinkMacSystemFont', "Segoe UI", 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-            dmsans: ['DM Sans', 'sans-serif'],
-            figtree: ['Figtree', 'sans-serif'],
-            geist: ['Geist', 'sans-serif'],
-            ibmplex: ['IBM Plex Sans', 'sans-serif'],
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', "Segoe UI", 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-            librefranklin: ['Libre Franklin', 'sans-serif'],
-            manrope: ['Manrope', 'sans-serif'],
-            monasans: ['Mona Sans', 'sans-serif'],
-            plusjakarta: ['Plus Jakarta Sans', 'sans-serif'],
-            publicsans: ['Public Sans', 'sans-serif'],
-            schibsted: ['Schibsted Grotesk', 'sans-serif'],
-            splinesans: ['Spline Sans', 'sans-serif'],
-            stacksans: ['Stack Sans Text', 'sans-serif'],
-            serif: ['Times New Roman', 'serif'],
-            mono: ['Courier New', 'monospace'],
-          }
-        }
-      }
+    try {
+      var choice = localStorage.getItem('tomi-home-theme');
+      document.documentElement.dataset.theme = choice === 'light' || choice === 'dark'
+        ? choice
+        : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
     }
   </script>
-  <style>
-    /* Apply Inter globally with Apple-like smoothing */
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .font-manrope {
-      font-family: 'Manrope', sans-serif;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    .fade-in {
-      animation: fadeIn 0.5s ease-out forwards;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
-    }
-  </style>
-  <script type="module" crossorigin src="/previews/v3/assets/index-DqMjYWJF.js"></script>
-  <link rel="stylesheet" crossorigin href="/previews/v3/assets/index-tn0RQdqM.css">
 </head>
-
 <body>
-  <div id="root"></div>
-</body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="mobile-header">
+    <a class="mobile-mark" href="/previews/v3/" aria-label="Tomi Abe home">
+      <img class="mark-on-light" src="/previews/v3/assets/logo-dark.png" alt="" />
+      <img class="mark-on-dark" src="/previews/v3/assets/logo-light.png" alt="" />
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="side-nav" aria-expanded="false" data-menu-toggle>
+      <span>Menu</span>
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <div class="site-shell">
+    <aside class="side-nav" id="side-nav" data-rail>
+      <a class="brand-mark" href="/previews/v3/" aria-label="Tomi Abe home">
+        <img class="mark-on-light" src="/previews/v3/assets/logo-dark.png" alt="" />
+        <img class="mark-on-dark" src="/previews/v3/assets/logo-light.png" alt="" />
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/previews/v3/" data-room-link>Home</a>
+        <a href="/previews/v3/me/" data-room-link>Me</a>
+        <a href="/previews/v3/career/" data-room-link>Career</a>
+        <a href="/previews/v3/work/" data-room-link>Work</a>
+        <a href="/previews/v3/studio/" data-room-link>Studio</a>
+        <a href="/previews/v3/journal/" data-room-link>Journal</a>
+        <a href="/previews/v3/photos/" data-room-link>Photos</a>
+        <a href="/#connect">Connect</a>
+      </nav>
+
+      <div class="nav-bottom">
+        <div class="local-time"><span>Sydney</span><time data-live-time></time></div>
+        <div class="theme-controls" role="group" aria-label="Theme">
+          <button type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme"><i class="ph ph-sun" aria-hidden="true"></i></button>
+          <button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme"><i class="ph ph-moon" aria-hidden="true"></i></button>
+          <button type="button" data-theme-choice="system" aria-label="System theme" title="System theme"><i class="ph ph-monitor" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content photos-page" id="main">
+      <section class="photos-intro" aria-labelledby="photos-title">
+        <h1 id="photos-title">Photos</h1>
+        <p>Places I have been and small things I wanted to remember. A changing selection from walks, travels and ordinary days.</p>
+      </section>
+
+      <section class="photos-gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">A first selection</h2>
+        <div class="photo-grid">
+          <figure>
+            <button type="button" data-photo-open aria-label="View Reflective sphere larger"><img src="/previews/v3/assets/images/media/field.jpeg" alt="People passing a large mirrored sphere beneath a blue sky" loading="lazy" /></button>
+            <figcaption>Reflective sphere</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-photo-open aria-label="View Masks and objects larger"><img src="/previews/v3/assets/images/media/fragment.jpeg" alt="A wall and table filled with carved masks and objects" loading="lazy" /></button>
+            <figcaption>Masks and objects</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-photo-open aria-label="View Gallery installation larger"><img src="/previews/v3/assets/images/media/portrait.jpeg" alt="Sculpted hands hanging by chains in a gallery" loading="lazy" /></button>
+            <figcaption>Gallery installation</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-photo-open aria-label="View Tony Currie Stand larger"><img src="/previews/v3/assets/images/media/texture.jpg" alt="The Tony Currie Stand at Sheffield United beneath a cloudy sky" loading="lazy" /></button>
+            <figcaption>Tony Currie Stand</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-photo-open aria-label="View From the plane larger"><img src="/previews/v3/assets/images/media/place.jpeg" alt="A plane wing above clouds seen through a window" loading="lazy" /></button>
+            <figcaption>From the plane</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-photo-open aria-label="View Flags at a gate larger"><img src="/previews/v3/assets/images/media/chance.jpeg" alt="Two flags beside an open gate under a clear sky" loading="lazy" /></button>
+            <figcaption>Flags at a gate</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-photo-open aria-label="View Road through trees larger"><img src="/previews/v3/assets/images/media/light.jpg" alt="A winding road framed by trees in afternoon light" loading="lazy" /></button>
+            <figcaption>Road through trees</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-photo-open aria-label="View A place to make larger"><img src="/previews/v3/assets/images/media/corner.jpeg" alt="Colourful chairs and tables in a quiet workspace" loading="lazy" /></button>
+            <figcaption>A place to make</figcaption>
+          </figure>
+          <figure>
+            <button type="button" data-photo-open aria-label="View Crossing larger"><img src="/previews/v3/assets/images/media/detail.jpeg" alt="Pedestrian crossing and car park under a wide blue sky" loading="lazy" /></button>
+            <figcaption>Crossing</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="photos-more" aria-labelledby="more-title">
+        <h2 id="more-title">More photographs</h2>
+        <p>I also share photographs elsewhere from time to time.</p>
+        <div class="photo-links">
+          <a href="https://instagram.com/bytomiabe" target="_blank" rel="noopener noreferrer">Instagram <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a href="https://vsco.co/tomiabe/gallery" target="_blank" rel="noopener noreferrer">VSCO <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </section>
+
+      <footer class="footer">&copy; 2026 Tomi Abe</footer>
+    </main>
+  </div>
+
+  <dialog class="photo-viewer" aria-label="Photo viewer" data-photo-viewer>
+    <div class="viewer-toolbar">
+      <span data-photo-count></span>
+      <button type="button" data-photo-close aria-label="Close photo"><i class="ph ph-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="viewer-stage">
+      <button type="button" data-photo-prev aria-label="Previous photo"><i class="ph ph-arrow-left" aria-hidden="true"></i></button>
+      <img alt="" data-photo-large />
+      <button type="button" data-photo-next aria-label="Next photo"><i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+    </div>
+    <p data-photo-caption></p>
+  </dialog>
+
+  <script defer src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script defer src="/previews/v3/js/home.js"></script>
+  <script defer src="/previews/v3/js/logo-mark.js"></script>
+  <script defer src="/previews/v3/js/logo-activity.js"></script>
+  <script defer src="/previews/v3/js/nav-mark.js"></script>
+  <script defer src="/previews/v3/js/photos.js"></script>
+</body>
 </html>

@@ -8,7 +8,7 @@ Visit: https://tomiabe.com
 
 ## Grid Direction, v9
 
-The current design exploration is documented in docs/GRID_DIRECTION_HANDOFF.md. Another coding agent should start with AGENTS.md and docs/START_HERE_PROMPT.md. The desktop preview is at https://tomiabe.com/previews/v9/.
+The Grid Direction design is now the production site. The design history is documented in docs/GRID_DIRECTION_HANDOFF.md, and older designs are archived as unlisted previews under https://tomiabe.com/previews/.
 
 ## Editing content
 
