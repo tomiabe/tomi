@@ -1,0 +1,337 @@
+.c-hero {
+  min-height: 740px;
+  padding: 70px var(--margin) 82px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.c-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 820px) minmax(0, 370px);
+  gap: 122px;
+}
+
+.c-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 104px;
+  letter-spacing: -0.058em;
+  line-height: 0.96;
+  margin: 0;
+  max-width: 820px;
+}
+
+.c-hero-side {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--quiet);
+  margin: 10px 0 0;
+}
+
+.c-hero-bottom {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 56px;
+  align-items: end;
+}
+
+.c-hero-small {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--quiet);
+  margin: 0;
+  max-width: 260px;
+}
+
+.c-hero-statement {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: var(--accent);
+  margin: 0;
+  max-width: 860px;
+}
+
+.c-section {
+  padding: 92px var(--margin) 104px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.c-section-intro {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 56px;
+  margin-bottom: 64px;
+}
+
+.c-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 54px;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.c-section-deck {
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--quiet);
+  max-width: 660px;
+  margin: 0;
+}
+
+.c-row {
+  display: grid;
+  grid-template-columns: 180px 500px 1fr;
+  gap: 36px;
+  border-top: 1px solid var(--rule);
+  padding: 30px 0 38px;
+  min-height: 236px;
+}
+
+.c-row:last-child { border-bottom: 1px solid var(--rule); }
+
+.c-date {
+  font-size: 15px;
+  color: var(--accent);
+  line-height: 1.4;
+  padding-top: 5px;
+}
+
+.c-role {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0 0 13px;
+  max-width: 460px;
+}
+
+.c-org {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--quiet);
+  margin: 0;
+}
+
+.c-desc {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--quiet);
+  margin: 0 0 22px;
+  max-width: 460px;
+}
+
+.c-link {
+  font-size: 16px;
+  color: var(--paper);
+  text-decoration: none;
+  border-bottom: 1px solid var(--paper);
+  padding-bottom: 6px;
+  display: inline-block;
+}
+
+.c-link:hover,
+.c-link:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+.c-path .c-row { min-height: 240px; }
+
+.c-education {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 56px;
+}
+
+.c-education-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 56px;
+  row-gap: 58px;
+}
+
+.c-degree {
+  border-top: 1px solid var(--rule);
+  padding-top: 25px;
+}
+
+.c-degree-year { font-size: 15px; color: var(--accent); }
+
+.c-degree h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  margin: 28px 0 12px;
+}
+
+.c-degree p {
+  font-size: 17px;
+  color: var(--quiet);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.c-education-note {
+  grid-column: 1 / -1;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--quiet);
+  max-width: 820px;
+  margin: 0;
+}
+
+.c-along {
+  padding: 92px var(--margin) 112px;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 56px;
+}
+
+.c-along-main { max-width: 820px; }
+
+.c-along-main p {
+  font-size: 28px;
+  line-height: 1.36;
+  margin: 0 0 42px;
+}
+
+.c-along-meta {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--quiet);
+  margin: 0 0 38px !important;
+}
+
+@media (max-width: 1100px) {
+  .c-hero {
+    min-height: 0;
+    padding: 44px var(--margin) 56px;
+  }
+
+  .c-hero-top {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 48px;
+  }
+
+  .c-title { font-size: 56px; line-height: 0.98; letter-spacing: -0.05em; }
+  .c-hero-side { font-size: 16px; line-height: 1.55; padding-top: 8px; }
+
+  .c-hero-bottom {
+    grid-template-columns: 220px minmax(0, 1fr);
+    column-gap: 40px;
+    margin-top: 52px;
+  }
+
+  .c-hero-small { font-size: 15px; line-height: 1.5; max-width: 210px; }
+
+  .c-hero-statement {
+    font-size: 36px;
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    max-width: 620px;
+  }
+
+  .c-section { padding: 56px var(--margin); }
+  .c-section-intro { grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; margin-bottom: 8px; }
+  .c-heading { font-size: 40px; line-height: 1.06; }
+  .c-section-deck { font-size: 16px; line-height: 1.5; max-width: 470px; }
+
+  .c-section > .c-row:first-of-type { margin-top: 40px; }
+
+  .c-row {
+    grid-template-columns: 130px 250px minmax(0, 1fr);
+    column-gap: 32px;
+    padding: 28px 0 32px;
+    min-height: 0;
+  }
+
+  .c-date { font-size: 13px; letter-spacing: 0.05em; padding-top: 3px; }
+  .c-role { font-size: 27px; line-height: 1.12; margin-bottom: 0; }
+  .c-org { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+  .c-desc { font-size: 15px; line-height: 1.6; margin-bottom: 0; }
+  .c-row .c-link { margin-top: 16px; font-size: 17px; }
+  .c-path .c-row { min-height: 0; }
+
+  .c-education {
+    display: block;
+    padding: 56px var(--margin);
+  }
+
+  .c-education .c-heading { margin-bottom: 40px; }
+
+  .c-education-main {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+    row-gap: 40px;
+  }
+
+  .c-degree { padding-top: 22px; }
+  .c-degree-year { font-size: 13px; letter-spacing: 0.05em; }
+  .c-degree h3 { font-size: 26px; line-height: 1.14; margin: 18px 0 8px; }
+  .c-degree p { font-size: 15px; line-height: 1.5; }
+  .c-education-note { font-size: 16px; line-height: 1.55; max-width: 560px; }
+
+  .c-along {
+    padding: 56px var(--margin) 64px;
+    grid-template-columns: 220px minmax(0, 1fr);
+    column-gap: 40px;
+  }
+
+  .c-along-main p { font-size: 24px; line-height: 1.35; letter-spacing: -0.02em; max-width: 520px; margin-bottom: 18px; }
+  .c-along-meta { font-size: 15px; line-height: 1.6; max-width: 500px; margin-bottom: 18px !important; }
+  .c-along .c-link { margin-top: 18px; }
+}
+
+@media (max-width: 700px) {
+  .c-hero { padding: 40px var(--margin); }
+
+  .c-hero-top,
+  .c-hero-bottom { display: block; }
+
+  .c-title { font-size: 46px; line-height: 0.98; letter-spacing: -0.05em; }
+  .c-hero-side { margin-top: 22px; font-size: 17px; line-height: 1.55; }
+  .c-hero-small { margin-top: 16px; font-size: 15px; line-height: 1.5; max-width: none; }
+  .c-hero-statement { margin-top: 30px; font-size: 28px; line-height: 1.18; letter-spacing: -0.03em; }
+
+  .c-section { padding: 48px var(--margin); }
+  .c-section-intro { display: block; margin-bottom: 0; }
+  .c-heading { font-size: 34px; }
+  .c-section-deck { margin-top: 16px; font-size: 16px; line-height: 1.55; }
+  .c-section > .c-row:first-of-type { margin-top: 34px; }
+
+  .c-row {
+    display: block;
+    border-top: 1px solid var(--rule);
+    padding: 26px 0 28px;
+  }
+
+  .c-row:last-child { border-bottom: 1px solid var(--rule); }
+
+  .c-date { font-size: 13px; letter-spacing: 0.05em; }
+  .c-role { margin-top: 12px; font-size: 24px; line-height: 1.16; letter-spacing: -0.03em; }
+  .c-org { margin-top: 6px; font-size: 15px; line-height: 1.4; }
+  .c-desc { margin-top: 14px; font-size: 15px; line-height: 1.6; }
+  .c-row .c-link { margin-top: 18px; font-size: 17px; }
+
+  .c-education { padding: 48px var(--margin); }
+  .c-education .c-heading { margin-bottom: 32px; }
+  .c-education-main { display: block; }
+  .c-degree { border-top: 1px solid var(--rule); padding: 24px 0 22px; }
+  .c-degree-year { font-size: 13px; }
+  .c-degree h3 { margin-top: 12px; font-size: 24px; }
+  .c-degree p { margin-top: 6px; font-size: 15px; }
+  .c-education-note { margin-top: 26px; font-size: 15px; line-height: 1.6; }
+
+  .c-along { display: block; padding: 48px var(--margin) 56px; }
+  .c-along .c-heading { font-size: 32px; line-height: 1.08; letter-spacing: -0.04em; }
+  .c-along-main p { margin-top: 22px; font-size: 22px; line-height: 1.35; letter-spacing: -0.02em; }
+  .c-along-meta { margin-top: 18px !important; margin-bottom: 0 !important; font-size: 15px; line-height: 1.6; }
+  .c-along .c-link { margin-top: 22px; }
+}
