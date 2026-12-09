@@ -17,11 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build pages from content
+        run: |
+          npm ci
+          npm run build
       - name: Prepare static site
         run: |
           mkdir -p _site
           cp index.html CNAME robots.txt sitemap.xml favicon.png apple-touch-icon.png _site/
-          cp -R assets content css js me career work studio journal photos connect logo previews _site/
+          cp -R assets css js me career work studio journal photos connect logo previews _site/
       - name: Publish production site
         uses: JamesIves/github-pages-deploy-action@v4
         with:

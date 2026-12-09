@@ -1,0 +1,64 @@
+{
+  "featured": {
+    "category": "Sustainability journalism",
+    "title": "Susinsight",
+    "description": "Building the creative and digital foundations for sustainability journalism and intelligence across Africa.",
+    "period": "2023 to present",
+    "role": "Creative and Platform Lead",
+    "url": "/work/susinsight/",
+    "image": "/assets/images/grid/xlog5qlg3g.jpg",
+    "alt": "Susinsight editorial platform"
+  },
+  "projects": [
+    {
+      "title": "WeCollect",
+      "category": "Field data infrastructure",
+      "description": "Positioning, product experience and digital communication for a company turning field data into useful intelligence.",
+      "period": "2024 to 2025",
+      "role": "Brand and Digital Consultant"
+    },
+    {
+      "title": "Culerson",
+      "category": "Energy advisory",
+      "description": "Giving a technically complex energy practice a credible identity, a clearer story, and a site the team can keep using.",
+      "period": "2024 to 2025",
+      "role": "Brand and Digital Consultant"
+    },
+    {
+      "title": "Zeproc",
+      "category": "Industrial procurement",
+      "description": "Research and product design for a B2B marketplace, making complex buying journeys clearer for industrial customers.",
+      "period": "2023 to 2024",
+      "role": "Product Design Consultant"
+    },
+    {
+      "title": "Translayte",
+      "category": "Certified translation",
+      "description": "Improving the customer journey for certified translation, with a focus on trust, clarity and conversion.",
+      "period": "2023 to 2024",
+      "role": "Growth Design Consultant"
+    },
+    {
+      "title": "Fairbnb",
+      "category": "Community-led travel",
+      "description": "Brand story and booking experience for a travel marketplace connecting visits with local community projects.",
+      "period": "2022 to 2023",
+      "role": "Brand and Product Consultant"
+    },
+    {
+      "title": "Eze",
+      "category": "Wholesale electronics",
+      "description": "Building the design function and a more consistent buying and selling experience for wholesale electronics.",
+      "period": "2020 to 2021",
+      "role": "Brand and Product Design Lead"
+    },
+    {
+      "title": "Football Fans Chant Competition",
+      "category": "Digital media campaign",
+      "description": "Helping MTN capitalize on the 2014 FIFA World Cup season.",
+      "period": "2014",
+      "role": "Designer at Grappleline",
+      "url": "/work/ffcc/"
+    }
+  ]
+}

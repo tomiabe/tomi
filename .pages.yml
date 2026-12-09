@@ -1,0 +1,214 @@
+media:
+  input: assets/images
+  output: /assets/images
+  categories: [image]
+  rename: safe
+
+content:
+  - name: site
+    label: Site details
+    type: file
+    path: content/settings.json
+    icon: Settings01
+    fields:
+      - name: email
+        label: Email address
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+      - name: socials
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+          - name: handle
+            label: Address shown on the page
+            type: string
+
+  - name: recent
+    label: Recent updates
+    type: file
+    path: content/recent.json
+    list: true
+    icon: Clock01
+    fields:
+      - name: room
+        label: Room
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: url
+        type: string
+        required: true
+      - name: date
+        type: date
+        required: true
+      - name: external
+        label: Opens in a new tab
+        type: boolean
+
+  - name: journal
+    label: Journal
+    type: group
+    items:
+      - name: posts
+        label: Entries
+        type: collection
+        path: content/journal
+        icon: News01
+        filename: "{primary}.md"
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: date
+            type: date
+            required: true
+          - name: type
+            type: select
+            options:
+              values: [Note, Essay, Project note]
+            required: true
+          - name: summary
+            label: Summary shown in the Journal list
+            type: text
+            required: true
+          - name: description
+            label: Search and social description
+            type: text
+          - name: cover
+            label: Cover image
+            type: image
+          - name: coverAlt
+            label: Cover image description
+            type: string
+          - name: figures
+            label: Image pair inside the entry
+            type: object
+            list: true
+            fields:
+              - name: image
+                type: image
+                required: true
+              - name: alt
+                label: Image description
+                type: string
+                required: true
+              - name: caption
+                type: string
+          - name: body
+            label: Entry text. Use [[figures]] on its own line to place the image pair.
+            type: rich-text
+            required: true
+      - name: legacy
+        label: Earlier entries on the previous design
+        type: file
+        path: content/journal-legacy.json
+        list: true
+        icon: Archive01
+        fields:
+          - name: date
+            type: date
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: summary
+            type: text
+            required: true
+          - name: type
+            type: select
+            options:
+              values: [Note, Essay, Project note]
+            required: true
+          - name: url
+            label: Page address
+            type: string
+            required: true
+
+  - name: photos
+    label: Photos
+    type: file
+    path: content/photos.json
+    list: true
+    icon: Image01
+    fields:
+      - name: image
+        type: image
+        required: true
+      - name: alt
+        label: Image description
+        type: string
+        required: true
+      - name: caption
+        type: string
+        required: true
+
+  - name: work
+    label: Work
+    type: file
+    path: content/work.json
+    icon: Briefcase01
+    fields:
+      - name: featured
+        label: Current focus
+        type: object
+        fields:
+          - name: category
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+            required: true
+          - name: period
+            type: string
+            required: true
+          - name: role
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+          - name: image
+            type: image
+            required: true
+          - name: alt
+            label: Image description
+            type: string
+            required: true
+      - name: projects
+        label: More work
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: category
+            type: string
+            required: true
+          - name: description
+            type: text
+            required: true
+          - name: period
+            type: string
+            required: true
+          - name: role
+            type: string
+            required: true
+          - name: url
+            label: Project page (optional)
+            type: string

@@ -6,11 +6,12 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node -e \"console.log('Build completed successfully')\"",
+    "build": "node tools/site.mjs",
     "lint": "node -e \"console.log('No lint errors')\""
   },
   "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.1",
     "sirv": "^3.0.0"
-  },
-  "devDependencies": {}
+  }
 }

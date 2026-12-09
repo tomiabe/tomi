@@ -9,3 +9,15 @@ Visit: https://tomiabe.com
 ## Grid Direction, v9
 
 The current design exploration is documented in docs/GRID_DIRECTION_HANDOFF.md. Another coding agent should start with AGENTS.md and docs/START_HERE_PROMPT.md. The desktop preview is at https://tomiabe.com/previews/v9/.
+
+## Editing content
+
+Pages CMS edits the files in content/ according to .pages.yml; connect the repository at app.pagescms.org. Every push to main runs `npm ci && npm run build` (tools/site.mjs) before publishing to GitHub Pages, so edits go live after the deploy workflow completes.
+
+- Journal posts: content/journal/*.md. The file name becomes the URL slug. The body is Markdown; put `[[figures]]` on its own line to place the image pair from the front matter's figures list.
+- Older journal entries: content/journal-legacy.json (links to the existing article pages), shown on the Journal index after the Markdown entries.
+- Photos: content/photos.json. Order is display order; viewer pages, counts and sitemap entries are generated.
+- Work: content/work.json (featured project and project rows).
+- Home "Recently" and Connect channels: content/recent.json and content/settings.json.
+
+Build locally with `npm ci && npm run build`, or preview with `npx sirv . --dev`.
