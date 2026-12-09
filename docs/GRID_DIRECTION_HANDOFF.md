@@ -83,7 +83,7 @@ Work should show its selected engagements on the Work page rather than linking t
 
 The repository is a static HTML, CSS, and JavaScript site. package.json has a small sirv development server, but no real build or lint process. The current production site lives at the repository root on main.
 
-The v9 preview lives entirely under previews/v9. Its HTML was exported from expanded Doop frames, so each page currently contains its own canvas CSS and data-doop attributes. Shared preview assets are in previews/v9/assets/doop. The small script at previews/v9/assets/preview.js maps canvas frame IDs to preview routes and handles photo viewing controls. previews/v9/assets/preview.css allows the 1440 px desktop layouts to fit somewhat narrower desktop windows. This is still a desktop preview, not a responsive implementation.
+The v9 preview lives entirely under previews/v9. Its HTML was exported from expanded Doop frames, so each page currently contains its own canvas CSS and data-doop attributes. Shared preview assets are in previews/v9/assets/doop. The script at previews/v9/assets/preview.js maps canvas frame IDs to preview routes, handles photo viewing controls, initialises Lenis smooth scrolling from unpkg (same 1.3.26 version as main), fades pages out and in over 170 to 300 ms during internal navigation, and reveals lower sections on scroll. previews/v9/assets/preview.css holds the shared motion and reveal styles and lets the 1440 px desktop layouts fit somewhat narrower desktop windows. All motion is skipped when prefers-reduced-motion is set, and normal browser navigation remains as a fallback if Lenis fails to load. This is still a desktop preview, not a responsive implementation.
 
 Each v9 page has a noindex meta tag. The preview should remain unlisted and unindexed. The v9 branch workflow in .github/workflows/deploy-v9.yml publishes changes under previews/v9 to the same path on gh-pages. The main branch workflow preserves that path during production deployments. The production homepage was not replaced.
 
@@ -103,7 +103,7 @@ Use Tomi's current text and public links from main and the content snapshot in t
 
 Tomi has discussed using Pages CMS so new or edited content can update the front end. That architecture is not in v9. The preview hardcodes its content. Before implementation, define editable content types for pages, work projects, journal entries, photo collections, navigation, social links, and Ask's knowledge base. Project detail needs ordered text and image blocks so the FFCC story can be maintained without losing its narrative image flow.
 
-Main currently includes Google Analytics with measurement ID G-6QTT45PS4S, canonical links, descriptions, Open Graph and Twitter metadata, Person structured data, a sitemap, and Lenis. These are not transferred into the v9 preview. Preserve and re-evaluate them when promoting the new design to production. Keep preview noindex separate from production indexing.
+Main currently includes Google Analytics with measurement ID G-6QTT45PS4S, canonical links, descriptions, Open Graph and Twitter metadata, Person structured data, a sitemap, and Lenis. The preview now mirrors the metadata shape without analytics: every page has a description, self-referencing canonical, Open Graph and Twitter tags at the preview URL, theme colour, and Home carries the Person structured data, all alongside noindex. Analytics stays out of the preview and should be added only when the design is promoted. Replace preview URLs with production URLs and remove noindex at that point.
 
 ## Still open
 
@@ -111,7 +111,7 @@ Main currently includes Google Analytics with measurement ID G-6QTT45PS4S, canon
 2. Mobile and tablet versions of the Grid Direction have not been designed. The Doop guideline calls for a 390 px mobile frame and 24 px side margins, with a new composition rather than a shrunken desktop grid. Tomi cares strongly about mobile usability.
 3. Search was explored in the earlier direction but has not been decided for Grid Direction. Do not add duplicate search controls or treat search as an existing page.
 4. The new direction currently has a dark palette. Whether it also needs a light theme remains a design decision.
-5. Refine hover, focus, page transitions, photo navigation, loading states, keyboard access, and reduced motion. Tomi values the details of movement, but the static preview only has basic navigation and photo viewer behavior.
+5. Continue refining motion: hover and focus detail, photo viewing transitions, loading states, and keyboard polish. The preview now has Lenis, page dissolve, section reveals, photo fade, and reduced-motion handling, but these are a baseline, not a finished interaction design.
 6. Design or intentionally route the remaining work and journal detail pages. Check the links that currently leave v9 for production.
 7. Create a maintainable content model and Pages CMS workflow once the page designs and editorial fields are settled.
 8. Before replacing main, review every page at desktop, tablet, and mobile against the canvas, test accessibility and performance, then transfer analytics and metadata with correct production URLs.

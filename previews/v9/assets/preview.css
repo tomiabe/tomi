@@ -1,2 +1,27 @@
 html { background: var(--ta-ground); }
-body { width: min(100%, 1440px); margin: 0 auto; }
+body { width: min(100%, 1440px); margin: 0 auto; transition: opacity 160ms ease; }
+
+html.v9-enter body { animation: v9-page-in 300ms ease both; }
+html.v9-leaving body { opacity: 0; }
+
+@keyframes v9-page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes v9-photo-in {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v9-reveal { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease, transform 500ms ease; }
+  .v9-reveal.v9-revealed { opacity: 1; transform: none; }
+  .v-main img { animation: v9-photo-in 360ms ease both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.v9-enter body { animation: none; }
+  .v9-reveal { opacity: 1; transform: none; }
+  .v-main img { animation: none; }
+}
