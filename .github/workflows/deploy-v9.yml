@@ -2,7 +2,7 @@ name: Deploy v9 preview
 
 on:
   push:
-    branches: ["v9"]
+    branches: ["archive/v1"]
     paths:
       - "previews/v9/**"
       - ".github/workflows/deploy-v9.yml"
