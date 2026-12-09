@@ -1,5 +1,6 @@
 html { background: var(--ta-ground); }
-body { width: min(100%, 1440px); margin: 0 auto; transition: opacity 160ms ease; }
+body { margin: 0 auto; transition: opacity 160ms ease; }
+body:not([data-v9-device]) { width: min(100%, 1440px); }
 
 html.v9-enter body { animation: v9-page-in 300ms ease both; }
 html.v9-leaving body { opacity: 0; }
@@ -17,11 +18,11 @@ html.v9-leaving body { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .v9-reveal { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease, transform 500ms ease; }
   .v9-reveal.v9-revealed { opacity: 1; transform: none; }
-  .v-main img { animation: v9-photo-in 360ms ease both; }
+  .v-main img, body[data-v9-page^="photos/view/"] main img { animation: v9-photo-in 360ms ease both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html.v9-enter body { animation: none; }
   .v9-reveal { opacity: 1; transform: none; }
-  .v-main img { animation: none; }
+  .v-main img, body[data-v9-page^="photos/view/"] main img { animation: none; }
 }

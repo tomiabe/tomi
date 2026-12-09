@@ -31,6 +31,7 @@ If these local worktrees are unavailable, clone the repository and check out v9.
 3. Grid Study 01 was adapted into a new homepage using Tomi's fonts, logo, image, and content. The exploration moved to the Doop canvas.
 4. Home, Me, Career, Work, FFCC project detail, Studio, Journal, one article, Photos, photo viewer states, and Connect were designed as desktop frames.
 5. The shared Doop header logo was changed to 25 by 26 px to match the current website. Those frames were exported into previews/v9 and deployed.
+6. Tablet frames (834 px, 40 px margins) and mobile frames (390 px, 24 px margins, with a Menu open state) were designed for every page and exported on 9 December 2026 as static per-device previews. They are separate compositions, not responsive breakpoints of one codebase.
 
 The current Grid Direction has a horizontal top navigation and a portrait-led Home hero. These are intentional features of this new exploration. Do not reintroduce the v8 sidebar or email controls merely because they were discussed earlier.
 
@@ -58,7 +59,7 @@ Writing and controls: no em dashes, en dashes, italics, arrows on buttons or lin
 
 ## Designed page map
 
-All canvas frames below are drafts. Routes refer to the live v9 preview.
+All canvas frames below are drafts. Routes refer to the live v9 preview; the same logical routes exist under /previews/v9/tablet/ and /previews/v9/mobile/ in a per-device export.
 
 | Page | Doop frame | Preview route | Current design |
 | --- | --- | --- | --- |
@@ -73,7 +74,7 @@ All canvas frames below are drafts. Routes refer to the live v9 preview.
 | Photos | WMUChQNrki | /previews/v9/photos/ | Nine original photos at natural proportions |
 | Connect | G9fvoMwFu7 | /previews/v9/connect/ | Primary email action and six social destinations |
 
-The Photos sequence has nine additional viewer frames. The gallery opens an unboxed dark viewing state with image count, caption, Close, Previous, and Next. The nine route and frame ID pairs are in previews/v9/assets/preview.js. The gallery preserves the source photo order and natural proportions.
+The Photos sequence has nine additional viewer frames per device. The gallery opens an unboxed dark viewing state with image count, caption, Close, Previous, and Next. Every page and viewer frame ID for all three devices is mapped in previews/v9/assets/preview.js. The gallery preserves the source photo order and natural proportions.
 
 FFCC is especially important: Tomi asked for all of the existing images, in exactly the narrative order and groupings used by the current project page, with their full image proportions visible. Do not arbitrarily select, crop, or regroup them.
 
@@ -83,7 +84,7 @@ Work should show its selected engagements on the Work page rather than linking t
 
 The repository is a static HTML, CSS, and JavaScript site. package.json has a small sirv development server, but no real build or lint process. The current production site lives at the repository root on main.
 
-The v9 preview lives entirely under previews/v9. Its HTML was exported from expanded Doop frames, so each page currently contains its own canvas CSS and data-doop attributes. Shared preview assets are in previews/v9/assets/doop. The script at previews/v9/assets/preview.js maps canvas frame IDs to preview routes, handles photo viewing controls, initialises Lenis smooth scrolling from unpkg (same 1.3.26 version as main), fades pages out and in over 170 to 300 ms during internal navigation, and reveals lower sections on scroll. previews/v9/assets/preview.css holds the shared motion and reveal styles and lets the 1440 px desktop layouts fit somewhat narrower desktop windows. All motion is skipped when prefers-reduced-motion is set, and normal browser navigation remains as a fallback if Lenis fails to load. This is still a desktop preview, not a responsive implementation.
+The v9 preview lives entirely under previews/v9. Desktop pages sit at the root; tablet and mobile pages are separate static exports under previews/v9/tablet/ and previews/v9/mobile/ (19, 19, and 20 pages, with mobile adding menu/). Each page was exported from an expanded Doop frame, so it currently contains its own canvas CSS and data-doop attributes. Shared preview assets are in previews/v9/assets/doop. The script at previews/v9/assets/preview.js maps every device's canvas frame IDs to logical routes, detects the device prefix from the URL so internal navigation stays on the current device, allows the menu route only on mobile, handles photo viewing controls and arrow/Escape keys, initialises Lenis smooth scrolling from unpkg (same 1.3.26 version as main), fades pages out and in over 170 to 300 ms during internal navigation, and reveals lower sections on scroll. previews/v9/assets/preview.css holds the shared motion and reveal styles, lets the 1440 px desktop layouts fit somewhat narrower desktop windows, and centres the fixed 390 px and 834 px device exports without stretching them. All motion is skipped when prefers-reduced-motion is set, and normal browser navigation remains as a fallback if Lenis fails to load. This is a set of static per-device previews, not a responsive implementation.
 
 Each v9 page has a noindex meta tag. The preview should remain unlisted and unindexed. The v9 branch workflow in .github/workflows/deploy-v9.yml publishes changes under previews/v9 to the same path on gh-pages. The main branch workflow preserves that path during production deployments. The production homepage was not replaced.
 
@@ -91,7 +92,7 @@ To run the preview locally from the repository root:
 
     python3 -m http.server 8765
 
-Then open http://127.0.0.1:8765/previews/v9/. To publish a change to the preview, commit changes under previews/v9 on v9 and push origin v9. Verify the GitHub Actions run and the public URL. A Doop edit alone will not publish code.
+Then open http://127.0.0.1:8765/previews/v9/, /previews/v9/tablet/, or /previews/v9/mobile/. To publish a change to the preview, commit changes under previews/v9 on v9 and push origin v9. Verify the GitHub Actions run and the public URL. A Doop edit alone will not publish code.
 
 The v9 deployment workflow only starts automatically for changes under previews/v9 or to its workflow file. A documentation-only commit can be pushed without changing the live preview.
 
@@ -108,7 +109,7 @@ Main currently includes Google Analytics with measurement ID G-6QTT45PS4S, canon
 ## Still open
 
 1. Ask is the next page discussed with Tomi. It was envisioned as a conversational way to learn about him, with suggested questions and answers grounded in information he supplies. Its content, source boundaries, privacy choices, response behavior, and implementation are not yet settled. Design the experience before assuming a chatbot backend.
-2. Mobile and tablet versions of the Grid Direction have not been designed. The Doop guideline calls for a 390 px mobile frame and 24 px side margins, with a new composition rather than a shrunken desktop grid. Tomi cares strongly about mobile usability.
+2. Mobile and tablet versions now exist as designed frames and static per-device exports (390 px with 24 px margins, 834 px with 40 px margins, plus a mobile Menu state). They are not a responsive implementation of one codebase, and the motion details on small screens still need review with Tomi. Tomi cares strongly about mobile usability, so treat these exports as a design checkpoint to refine, not a finished mobile build.
 3. Search was explored in the earlier direction but has not been decided for Grid Direction. Do not add duplicate search controls or treat search as an existing page.
 4. The new direction currently has a dark palette. Whether it also needs a light theme remains a design decision.
 5. Continue refining motion: hover and focus detail, photo viewing transitions, loading states, and keyboard polish. The preview now has Lenis, page dissolve, section reveals, photo fade, and reduced-motion handling, but these are a baseline, not a finished interaction design.
