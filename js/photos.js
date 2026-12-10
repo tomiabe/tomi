@@ -1,38 +1,85 @@
 (() => {
-  const viewer = document.querySelector('[data-photo-viewer]');
-  const buttons = [...document.querySelectorAll('[data-photo-open]')];
-  if (!viewer || !buttons.length) return;
+  const links = [...document.querySelectorAll(".p-link")];
+  const dialog = document.querySelector("[data-photo-modal]");
+  if (!links.length || !dialog || typeof dialog.showModal !== "function") return;
 
-  const largeImage = viewer.querySelector('[data-photo-large]');
-  const caption = viewer.querySelector('[data-photo-caption]');
-  const count = viewer.querySelector('[data-photo-count]');
+  const image = dialog.querySelector("[data-photo-image]");
+  const caption = dialog.querySelector("[data-photo-caption]");
+  const count = dialog.querySelector("[data-photo-count]");
+  const stage = dialog.querySelector("[data-photo-stage]");
+  const closeButton = dialog.querySelector("[data-photo-close]");
+  const prevButton = dialog.querySelector("[data-photo-prev]");
+  const nextButton = dialog.querySelector("[data-photo-next]");
+
+  const photos = links.map((link) => {
+    const img = link.querySelector("img");
+    const labels = [...link.querySelectorAll("figcaption span")];
+    return {
+      src: img.src,
+      alt: img.alt,
+      number: labels[0] ? labels[0].textContent.trim() : "",
+      caption: labels[1] ? labels[1].textContent.trim() : "",
+    };
+  });
+
+  const total = String(photos.length).padStart(2, "0");
   let current = 0;
+  let opener = null;
 
-  function showPhoto(index) {
-    current = (index + buttons.length) % buttons.length;
-    const figure = buttons[current].closest('figure');
-    const image = figure.querySelector('img');
-    largeImage.src = image.src;
-    largeImage.alt = image.alt;
-    caption.textContent = figure.querySelector('figcaption').textContent;
-    count.textContent = `${current + 1} / ${buttons.length}`;
+  function show(index) {
+    current = (index + photos.length) % photos.length;
+    const photo = photos[current];
+    image.src = photo.src;
+    image.alt = photo.alt;
+    caption.textContent = photo.caption;
+    count.textContent = `${photo.number} / ${total}`;
+    dialog.setAttribute("aria-label", `Photo ${current + 1} of ${photos.length}`);
   }
 
-  buttons.forEach((button, index) => {
-    button.addEventListener('click', () => {
-      showPhoto(index);
-      viewer.showModal();
+  function open(index, link) {
+    opener = link;
+    show(index);
+    dialog.showModal();
+    document.documentElement.classList.add("photo-modal-open");
+    closeButton.focus();
+  }
+
+  function close() {
+    dialog.close();
+  }
+
+  links.forEach((link, index) => {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      open(index, link);
     });
   });
 
-  viewer.querySelector('[data-photo-close]').addEventListener('click', () => viewer.close());
-  viewer.querySelector('[data-photo-prev]').addEventListener('click', () => showPhoto(current - 1));
-  viewer.querySelector('[data-photo-next]').addEventListener('click', () => showPhoto(current + 1));
-  viewer.addEventListener('click', (event) => {
-    if (event.target === viewer) viewer.close();
+  closeButton.addEventListener("click", close);
+  prevButton.addEventListener("click", () => show(current - 1));
+  nextButton.addEventListener("click", () => show(current + 1));
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || event.target === stage) close();
   });
-  viewer.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft') showPhoto(current - 1);
-    if (event.key === 'ArrowRight') showPhoto(current + 1);
+
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      show(current - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      show(current + 1);
+    }
+  });
+
+  dialog.addEventListener("close", () => {
+    document.documentElement.classList.remove("photo-modal-open");
+    image.removeAttribute("src");
+    image.alt = "";
+    if (opener) opener.focus();
+    opener = null;
   });
 })();

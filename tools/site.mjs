@@ -75,13 +75,14 @@ function printBody(markdown, figures) {
 function renderFigures(figures) {
   if (!figures || !figures.length) return "";
   const items = figures
-    .map(
-      (figure, i) => `<figure><div class="a-logo-visual${i > 0 ? " a-logo-ripple" : ""}"><img src="${escape(
-        figure.image
-      )}" alt="${escape(figure.alt || "")}"></div><figcaption><strong>${escape(
+    .map((figure, i) => {
+      const visual = figure.ripple
+        ? `<svg class="a-mark-svg" viewBox="0 0 350 353" aria-hidden="true" focusable="false" data-logo-ripple><path fill-rule="evenodd"></path></svg>`
+        : `<img src="${escape(figure.image)}" alt="${escape(figure.alt || "")}">`;
+      return `<figure><div class="a-logo-visual${figure.ripple ? " a-logo-ripple" : ""}">${visual}</div><figcaption><strong>${escape(
         figure.caption || ""
-      )}</strong></figcaption></figure>`
-    )
+      )}</strong></figcaption></figure>`;
+    })
     .join("");
   return `<div class="a-compare">${items}</div>`;
 }
@@ -197,6 +198,12 @@ const footer = `  <footer class="site-footer">
 
 function articlePage(entry) {
   const title = `${entry.title}${/[.!?]$/.test(entry.title) ? "" : "."}`;
+  const markScripts = entry.figures.some((figure) => figure.ripple)
+    ? `  <script defer src="/js/logo-mark.js"></script>
+  <script defer src="/js/logo-activity.js"></script>
+  <script defer src="/js/nav-mark.js"></script>
+`
+    : "";
   return `${head({
     title: `${entry.title} | Tomi Abe`,
     description: entry.description,
@@ -216,13 +223,6 @@ function articlePage(entry) {
   <!-- cms:generated article -->
   ${headerAndMenu("/journal/")}
 
-  <svg width="0" height="0" aria-hidden="true" focusable="false">
-    <filter id="mark-ripple">
-      <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="1" seed="4" result="noise"></feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-    </filter>
-  </svg>
-
   <main id="main">
     <header class="a-hero"><h1>${escape(title)}</h1><div class="a-meta"><span>${formatDate(
     entry.date
@@ -233,7 +233,7 @@ ${entry.body}
     <section class="a-outro"><div></div><div><p>More notes, essays and publication projects live in the Journal.</p><a class="a-return" href="/journal/">Back to Journal</a></div></section>
   </main>
 
-${footer}`;
+${markScripts}${footer}`;
 }
 
 function viewerPage(index) {
