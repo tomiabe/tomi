@@ -97,13 +97,6 @@
     </footer>
   </div>
 
-  <svg width="0" height="0" aria-hidden="true" focusable="false">
-    <filter id="mark-ripple">
-      <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="1" seed="4" result="noise"></feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-    </filter>
-  </svg>
-
   <main id="main">
     <header class="a-hero"><h1>Tracing my logo.</h1><div class="a-meta"><span>23 Nov 2026</span><p>Project note</p></div></header>
     <article class="a-story"><div class="a-story-grid"><div class="a-side"></div><div class="a-prose">
@@ -113,15 +106,18 @@
 <p>I wanted to see what it would look like as a vector, and what I could do with it once it was one.</p>
 <p>I wrote a small script to trace the PNG. It came back with two outlines: the outer shape and the triangular cut-out. In the browser, those outlines become a few hundred points that can be pushed around.</p>
 <p>The question I kept coming back to was what should push them. I settled on my public GitHub activity. Each event picks a place on the outline, and the number of commits in a push sets how deep the dent goes. Older events fade. It only sees public events, so private work is invisible and anything older than about three months is gone.</p>
-<div class="a-compare"><figure><div class="a-logo-visual"><img src="/assets/images/grid-logo.png" alt="The Tomi Abe mark in its original form"></div><figcaption><strong>The mark as I have used it for years</strong></figcaption></figure><figure><div class="a-logo-visual a-logo-ripple"><img src="/assets/images/grid-logo.png" alt="The Tomi Abe mark with a ripple"></div><figcaption><strong>A ripple travelling around the mark</strong></figcaption></figure></div>
+<div class="a-compare"><figure><div class="a-logo-visual"><img src="/assets/images/grid-logo.png" alt="The Tomi Abe mark in its original form"></div><figcaption><strong>The mark as I have used it for years</strong></figcaption></figure><figure><div class="a-logo-visual a-logo-ripple"><svg class="a-mark-svg" viewBox="0 0 350 353" aria-hidden="true" focusable="false" data-logo-ripple><path fill-rule="evenodd"></path></svg></div><figcaption><strong>A ripple travelling around the mark</strong></figcaption></figure></div>
 <p>The small logo in the site navigation uses only this ripple. When a new public event lands, one wave travels around it and settles. My first version drifted all the time, and that movement drowned out the shape. This way the mark stays still until there is something to notice.</p>
-<p>The full experiment is on <a href="https://tomiabe.com/logo/">the logo page</a>. You can compare the mark with the original, change how far it moves, or watch two other ways of animating it.</p>
+<p>The full experiment is on the logo page. You can compare the mark with the original, change how far it moves, or watch two other ways of animating it.</p>
 <p>I don&#39;t know yet whether this stays. It began as a way to learn how the mark is put together. Now it moves when I do something public.</p>
 
     </div></div></article>
     <section class="a-outro"><div></div><div><p>More notes, essays and publication projects live in the Journal.</p><a class="a-return" href="/journal/">Back to Journal</a></div></section>
   </main>
 
+  <script defer src="/js/logo-mark.js"></script>
+  <script defer src="/js/logo-activity.js"></script>
+  <script defer src="/js/nav-mark.js"></script>
   <footer class="site-footer">
     <span>&copy; 2026 Tomi Abe</span>
     <span>Sydney, Australia</span>

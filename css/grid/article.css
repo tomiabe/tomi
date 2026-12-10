@@ -82,13 +82,14 @@
   justify-content: center;
 }
 
-.a-logo-visual img {
+.a-logo-visual img,
+.a-mark-svg {
   width: 175px;
   height: 175px;
   object-fit: contain;
 }
 
-.a-logo-ripple img { filter: url(#mark-ripple); }
+.a-mark-svg path { fill: var(--paper); }
 
 .a-compare figcaption {
   font-size: 14px;
@@ -147,7 +148,8 @@
   .a-compare { grid-template-columns: 1fr 1fr; column-gap: 32px; margin: 44px 0 48px; }
   .a-compare figure { padding-top: 22px; }
   .a-logo-visual { height: 210px; }
-  .a-logo-visual img { width: 140px; height: 140px; }
+  .a-logo-visual img,
+  .a-mark-svg { width: 140px; height: 140px; }
   .a-compare figcaption { font-size: 13px; line-height: 1.45; margin-top: 18px; }
 
   .a-outro {
@@ -176,7 +178,8 @@
   .a-compare figure { padding-top: 20px; }
   .a-compare figure + figure { margin: 0 0 34px; }
   .a-logo-visual { height: 190px; }
-  .a-logo-visual img { width: 120px; height: 120px; }
+  .a-logo-visual img,
+  .a-mark-svg { width: 120px; height: 120px; }
   .a-compare figcaption { font-size: 12px; margin-top: 16px; }
 
   .a-outro { display: block; padding: 44px var(--margin) 52px; }

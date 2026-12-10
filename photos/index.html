@@ -90,6 +90,21 @@
     <section class="p-more"><h2>More photographs</h2><div><p>I also share photographs elsewhere from time to time.</p><div class="p-links"><a href="https://instagram.com/bytomiabe">Instagram</a><a href="https://vsco.co/tomiabe/gallery">VSCO</a></div></div></section>
   </main>
 
+  <dialog class="p-modal" data-photo-modal aria-label="Photo viewer">
+    <div class="p-modal-top">
+      <span class="p-modal-count" data-photo-count></span>
+      <button class="p-modal-close" type="button" data-photo-close aria-label="Close photo viewer">Close</button>
+    </div>
+    <div class="p-modal-stage" data-photo-stage><img data-photo-image alt=""></div>
+    <div class="p-modal-bottom">
+      <p class="p-modal-caption" data-photo-caption></p>
+      <div class="p-modal-controls" aria-label="Photo navigation">
+        <button type="button" data-photo-prev>Previous</button>
+        <button type="button" data-photo-next>Next</button>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <span>&copy; 2026 Tomi Abe</span>
     <span>Sydney, Australia</span>
@@ -97,5 +112,6 @@
 
   <script defer src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
   <script defer src="/js/site.js"></script>
+  <script defer src="/js/photos.js"></script>
 </body>
 </html>

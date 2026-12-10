@@ -319,7 +319,7 @@ html.is-entering body { animation: page-in 300ms ease both; }
 @media (max-width: 1100px) {
   :root {
     --margin: 40px;
-    --section-y: 72px;
+    --section-y: 56px;
   }
 
   .site-header { height: 92px; }
@@ -328,7 +328,7 @@ html.is-entering body { animation: page-in 300ms ease both; }
 
   .site-nav a { font-size: 14px; }
 
-  .section-heading { font-size: 42px; }
+  .section-heading { font-size: 40px; letter-spacing: -0.03em; }
 
   .email-link { font-size: 36px; }
 
@@ -353,7 +353,7 @@ html.is-entering body { animation: page-in 300ms ease both; }
 
   .section-heading { font-size: 34px; letter-spacing: -0.03em; }
 
-  .email-link { font-size: 30px; }
+  .email-link { font-size: 32px; }
 
   .text-link { font-size: 16px; }
 

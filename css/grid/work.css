@@ -63,14 +63,15 @@
 
 .w-feature-layout {
   display: grid;
-  grid-template-columns: 760px 1fr;
+  grid-template-columns: minmax(0, 1.531fr) minmax(0, 1fr);
   gap: 56px;
   align-items: start;
 }
 
 .w-feature img {
-  width: 760px;
-  height: 450px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 760 / 450;
   object-fit: cover;
   object-position: top;
 }
