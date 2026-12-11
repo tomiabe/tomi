@@ -212,3 +212,32 @@ content:
           - name: url
             label: Project page (optional)
             type: string
+
+  - name: ask
+    label: Ask answers
+    type: file
+    path: content/ask.json
+    list: true
+    icon: Message01
+    fields:
+      - name: question
+        type: string
+        required: true
+      - name: keywords
+        label: Matching words
+        type: string
+        list: true
+      - name: answer
+        type: text
+        required: true
+      - name: sources
+        label: Public source links
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true

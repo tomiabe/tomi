@@ -43,16 +43,18 @@
     <a class="site-logo" href="/" aria-label="Tomi Abe home">
       <img src="/assets/images/grid-logo.png" alt="" width="25" height="26">
     </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="/me/">Me</a>
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="Main navigation"><a href="/me/">Me</a>
       <a href="/career/">Career</a>
       <a href="/work/" aria-current="page">Work</a>
       <a href="/studio/">Studio</a>
       <a href="/journal/">Journal</a>
       <a href="/photos/">Photos</a>
-      <a href="/connect/">Connect</a>
-    </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Menu</button>
+      <a href="/connect/">Connect</a></nav>
+      <a class="header-ask" href="/ask/">Ask</a>
+      <button class="search-trigger" type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search">Search</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Menu</button>
+    </div>
   </header>
 
   <div class="menu-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu-panel hidden>
@@ -60,7 +62,7 @@
       <a class="site-logo" href="/" aria-label="Tomi Abe home">
         <img src="/assets/images/grid-logo.png" alt="" width="25" height="26">
       </a>
-      <button class="menu-close" type="button" data-menu-close>Close</button>
+      <div class="menu-bar-actions"><button class="search-trigger" type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search">Search</button><button class="menu-close" type="button" data-menu-close>Close</button></div>
     </div>
     <div class="menu-body">
       <nav class="menu-nav" aria-label="Main navigation">
@@ -71,6 +73,7 @@
         <a href="/journal/"><span class="menu-num">05</span><span class="menu-label">Journal</span></a>
         <a href="/photos/"><span class="menu-num">06</span><span class="menu-label">Photos</span></a>
         <a href="/connect/"><span class="menu-num">07</span><span class="menu-label">Connect</span></a>
+        <a href="/ask/"><span class="menu-num">08</span><span class="menu-label">Ask</span></a>
       </nav>
       <div class="menu-say">
         <span>Say hello</span>
@@ -81,6 +84,16 @@
       <span>&copy; 2026 Tomi Abe</span>
       <span>Sydney, Australia</span>
     </footer>
+  </div>
+
+  <div class="search-layer" id="site-search" data-search-layer hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search-top"><h2 id="search-title">Search.</h2><button type="button" class="search-close" data-search-close>Close</button></div>
+      <label class="search-label" for="site-search-input">Find something on this site</label>
+      <input id="site-search-input" class="search-input" type="search" autocomplete="off" placeholder="Search work, writing, photos..." data-search-input>
+      <div class="search-results" data-search-results aria-live="polite"></div>
+    </section>
   </div>
 
   <main id="main">
@@ -101,5 +114,6 @@
 
   <script defer src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
   <script defer src="/js/site.js"></script>
+  <script defer src="/js/search.js"></script>
 </body>
 </html>

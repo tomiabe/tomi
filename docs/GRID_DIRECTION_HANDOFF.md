@@ -1,124 +1,66 @@
-# Tomi Abe website: Grid Direction handoff
+# Grid Direction handoff
 
-Verified on 9 December 2026, Australia/Sydney.
+Updated 11 December 2026. Read this with `AGENTS.md` and the current Doop canvas before changing the site.
 
-## Read this first
+## Current state
 
-Tomi is exploring a new personal website that feels editorial, deliberate, and pleasant to revisit. This current direction began with Grid Study 01, an exploration inspired by a grid design video. It was developed on Doop after earlier work on Wonder. The new direction is a separate exploration from the email and dashboard style website on v8. Do not combine those systems without discussing a specific reason with Tomi.
+- Repository: `https://github.com/tomiabe/tomi`. `main` is the production source for `https://tomiabe.com/`.
+- Canvas: `https://doop.design/c/8JIRaOUSOZ`. The Website page contains desktop, tablet, and mobile frames. All frames are still marked draft in Doop. Canvas changes do not sync to Git.
+- Earlier designs are frozen under `/archive/v1/` to `/archive/v4/`. `archive/v1` also exists as a source branch. The former `v9` preview branch and `/previews/v9/` are retired. Do not use either as a development target.
+- Use a feature branch and pull request for code changes. Keep production on `main` until the change has been reviewed.
 
-The Grid Direction design was promoted to production on 9 December 2026. Earlier versions are frozen snapshots under https://tomiabe.com/archive/, with source on the `archive/v1` branch. The Doop frames remain the design reference. This document records the work up to promotion; paths written here as `/previews/v9/` moved to `/archive/v1/` at promotion, and the descriptions remain accurate for that snapshot.
+## Design direction
 
-## Links and locations
+The site is an editorial grid exploration based on Grid Study 01. It uses a near-black ground, paper text, fine plum rules, a restrained mint accent, Switzer Variable for body text, and Cabinet Grotesk at weight 500 for display headings. The live CSS is in `css/grid.css` and `css/grid/`; Doop tokens and frames are the visual reference.
 
-| Item | Location |
-| --- | --- |
-| Production site | https://tomiabe.com/ |
-| Repository | https://github.com/tomiabe/tomi |
-| Archive source branch | https://github.com/tomiabe/tomi/tree/archive/v1 |
-| Archive snapshots | https://tomiabe.com/archive/ |
-| Doop canvas | https://doop.design/c/8JIRaOUSOZ |
-| Clickable Doop prototype | https://doop.design/c/8JIRaOUSOZ/proto |
-| Full current-site content and link snapshot | docs/current-site-content-2026-12-07.md |
-| Local v9 worktree used for this handoff | /Users/tomiabe/Documents/Codex/tomi-v9 |
-| Local main worktree used for this handoff | /Users/tomiabe/Documents/Codex/tomi-redesign |
+The established frame widths are 1440 px desktop, 834 px tablet, and 390 px mobile. The corresponding side margins are 64, 40, and 24 px. Mobile is composed for its width rather than a scaled desktop layout. The real logo is 25 by 26 px in the desktop header.
 
-If these local worktrees are unavailable, clone the repository and check out v9. The repository and Doop URLs are the portable references.
+Use Tomi's real content and assets where available. Do not restore old site CSS. Avoid em dashes, en dashes, italics, arrows on buttons or links, and eyebrow labels above headings. Keep visible hover and keyboard focus states, reduced-motion behavior, and meaningful labels.
 
-## How the direction evolved
+## Pages and canvas frames
 
-1. The production site on main contains Tomi's current content, analytics, metadata, and older visual styling.
-2. An email inspired information architecture and interface were explored on Wonder and implemented in the v8 preview. Tomi later chose to explore a different visual direction.
-3. Grid Study 01 was adapted into a new homepage using Tomi's fonts, logo, image, and content. The exploration moved to the Doop canvas.
-4. Home, Me, Career, Work, FFCC project detail, Studio, Journal, one article, Photos, photo viewer states, and Connect were designed as desktop frames.
-5. The shared Doop header logo was changed to 25 by 26 px to match the current website. Those frames were exported into previews/v9 and deployed.
-6. Tablet frames (834 px, 40 px margins) and mobile frames (390 px, 24 px margins, with a Menu open state) were designed for every page and exported on 9 December 2026 as static per-device previews. They are separate compositions, not responsive breakpoints of one codebase.
-
-The current Grid Direction has a horizontal top navigation and a portrait-led Home hero. These are intentional features of this new exploration. Do not reintroduce the v8 sidebar or email controls merely because they were discussed earlier.
-
-## Design source of truth
-
-Use the Doop canvas and its grid-direction guideline. The preview HTML is a snapshot of the canvas. Major design decisions should be made on the canvas, reviewed at the intended viewport, and then carried into code. Canvas edits do not automatically update the repository or preview.
-
-If the next agent cannot access Doop, use the live v9 preview as a reference for the current desktop state and ask Tomi for canvas access or specific screenshots before making a substantial visual change.
-
-The canvas has shared tokens and components, including Site Header, Nav Link, Email Link, Social Link, Site Footer, Room Item, Update Row, Underline Link, and Contact Channel. Update a shared component when a change should apply across pages. Keep feedback and prototype links attached to their existing elements.
-
-| Token | Current value | Use |
+| Page | Desktop frame | Production route |
 | --- | --- | --- |
-| --ta-ground | #0B0B0D | Main ground |
-| --ta-paper | #F2EDEB | Main text |
-| --ta-quiet | #B6B0B3 | Secondary text |
-| --ta-rule | #412A38 | Fine dividers |
-| --ta-accent | #82D7C4 | Links, selected navigation, small details |
-| --font-body | Switzer Variable | Body and navigation |
-| --font-display | Cabinet Grotesk, weight 500 | Display headings |
+| Home | `P5Q42-5wtP` | `/` |
+| Me | `CrWOjw1rqx` | `/me/` |
+| Career | `WQvD7mmPwb` | `/career/` |
+| Work | `VhM0CcRVNp` | `/work/` |
+| FFCC | `dFJ8O48_5j` | `/work/ffcc/` |
+| Studio | `e4C16gnWbC` | `/studio/` |
+| Journal | `vm_3z3e39N` | `/journal/` |
+| Tracing my logo | `NVK-9t76-B` | `/journal/tracing-my-logo/` |
+| Photos | `WMUChQNrki` | `/photos/` |
+| Connect | `G9fvoMwFu7` | `/connect/` |
+| Ask | `OzhIRATOOo` | `/ask/` |
 
-The established desktop frame is 1440 px wide with 64 px side margins, an eight-column rhythm, generous section spacing, and fine rules. The mood is dark, sparse, and editorial. Mint should be used with restraint. Avoid cards, thick borders, and decorative effects.
+Each has tablet and mobile frames. Photos also has nine viewer states for each width. Home has a mobile menu-open frame. Inspect the current canvas inventory for responsive frame IDs; do not rely on an old exported mapping.
 
-Writing and controls: no em dashes, en dashes, italics, arrows on buttons or links, or eyebrow labels above headings. Use clear labels, fine underlines for text actions, visible hover and focus states, and strong contrast. Keep the real logo at 25 by 26 px in the desktop header.
+FFCC's images must stay in narrative order, with the same groupings and full proportions as the current project page. Work lists its engagements on `/work/`; Journal lists entries on `/journal/`. Detail routes are separate only when there is a full story to read.
 
-## Designed page map
+## Code and content
 
-All canvas frames below are drafts. Routes refer to the live v9 preview; the same logical routes exist under /previews/v9/tablet/ and /previews/v9/mobile/ in a per-device export.
+The site is static HTML, CSS, and vanilla JavaScript. `npm run build` runs `tools/site.mjs`. The build reads `content/`, regenerates CMS-managed sections and pages, and updates the sitemap. `npm run dev` serves the repository locally. The build workflow in `.github/workflows/deploy.yml` runs on `main` pushes and publishes to GitHub Pages.
 
-| Page | Doop frame | Preview route | Current design |
-| --- | --- | --- | --- |
-| Home | P5Q42-5wtP | /previews/v9/ | Portrait-led hero, recent updates, selected work, room links, contact |
-| Me | CrWOjw1rqx | /previews/v9/me/ | Moderate portrait, origin, faith and family, curiosity, becoming |
-| Career | WQvD7mmPwb | /previews/v9/career/ | Career narrative and roles |
-| Work | VhM0CcRVNp | /previews/v9/work/ | Current focus and selected engagements in one page |
-| FFCC detail | dFJ8O48_5j | /previews/v9/work/ffcc/ | Full narrative with images in story order |
-| Studio | e4C16gnWbC | /previews/v9/studio/ | Practice and projects |
-| Journal | vm_3z3e39N | /previews/v9/journal/ | All listed entries on the Journal page |
-| Tracing my logo | NVK-9t76-B | /previews/v9/journal/tracing-my-logo/ | One representative article design |
-| Photos | WMUChQNrki | /previews/v9/photos/ | Nine original photos at natural proportions |
-| Connect | G9fvoMwFu7 | /previews/v9/connect/ | Primary email action and six social destinations |
+Pages CMS is configured in `.pages.yml`. It currently edits site contact details, recent updates, Journal Markdown entries, legacy Journal list entries, Photos, and Work. The repo proves the configuration and build path exist; it does not prove that the external Pages CMS account has been connected or that a publish has been completed through its UI. Verify that separately before promising an editor workflow.
 
-The Photos sequence has nine additional viewer frames per device. The gallery opens an unboxed dark viewing state with image count, caption, Close, Previous, and Next. Every page and viewer frame ID for all three devices is mapped in previews/v9/assets/preview.js. The gallery preserves the source photo order and natural proportions.
+The site carries Google Analytics `G-6QTT45PS4S`, canonical links, descriptions, Open Graph and Twitter metadata, structured data where appropriate, a sitemap, Lenis smooth scrolling, and page transitions. Preserve them when changing templates.
 
-FFCC is especially important: Tomi asked for all of the existing images, in exactly the narrative order and groupings used by the current project page, with their full image proportions visible. Do not arbitrarily select, crop, or regroup them.
+## Ask and Search
 
-Work should show its selected engagements on the Work page rather than linking to a redundant All Work page. Journal likewise lists its entries on the Journal page. One detail page for each content type has been designed so far. Other project and article detail links in the preview can still lead to the production site. This is unfinished coverage, not a final navigation decision.
+The canvas now has Ask initial and answered frames at all three widths, plus Search initial and result overlays. The desktop Ask frames are `OzhIRATOOo` and `OlDQUFJyRy`; tablet uses `5rG7ysrNeD` and `-6fzQt_NzC`; mobile uses `3Q44eUPzI1` and `WY087YejYv`. Search overlays are `zYlRjez3A-`, `cwkcLp7hoN`, and `9AxVAY2kIM`; their result states are `XheoMVVg0k`, `WT9rwyg_KB`, and `WkSfYKgez5`. All remain Doop drafts.
 
-## Repository and preview implementation
+The feature branch adds `/ask/` and a sitewide Search overlay to the current grid templates. `content/ask.json` holds four public Q&A entries and their source links. Pages CMS can edit them through `.pages.yml`. The build validates local content targets, writes `assets/ask-data.json` and `assets/search-index.json`, and updates the sitemap. Search ranks published pages as someone types. Ask matches a question to those four entries and shows an honest fallback when no answer is available. There is no AI service or private knowledge base yet, and the interface must not suggest otherwise.
 
-The repository is a static HTML, CSS, and JavaScript site. package.json has a small sirv development server, but no real build or lint process. The current production site lives at the repository root on main.
+The shared header appears on the current grid pages and generated Journal entries. The old `/work/all/` and `/journal/all/` routes remain available for existing links, but point canonically to their current parent pages, have `noindex`, and are excluded from Search and the sitemap. Older legacy article and project pages still use the former styling. See `docs/DESIGN_AUDIT.md` for the exact coverage and findings.
 
-The v9 preview lives entirely under previews/v9. Desktop pages sit at the root; tablet and mobile pages are separate static exports under previews/v9/tablet/ and previews/v9/mobile/ (19, 19, and 20 pages, with mobile adding menu/). Each page was exported from an expanded Doop frame, so it currently contains its own canvas CSS and data-doop attributes. Shared preview assets are in previews/v9/assets/doop. The script at previews/v9/assets/preview.js maps every device's canvas frame IDs to logical routes, detects the device prefix from the URL so internal navigation stays on the current device, allows the menu route only on mobile, handles photo viewing controls and arrow/Escape keys, initialises Lenis smooth scrolling from unpkg (same 1.3.26 version as main), fades pages out and in over 170 to 300 ms during internal navigation, and reveals lower sections on scroll. previews/v9/assets/preview.css holds the shared motion and reveal styles, lets the 1440 px desktop layouts fit somewhat narrower desktop windows, and centres the fixed 390 px and 834 px device exports without stretching them. All motion is skipped when prefers-reduced-motion is set, and normal browser navigation remains as a fallback if Lenis fails to load. This is a set of static per-device previews, not a responsive implementation.
+## Review process
 
-Each v9 page has a noindex meta tag. The preview should remain unlisted and unindexed. The v9 branch workflow in .github/workflows/deploy-v9.yml publishes changes under previews/v9 to the same path on gh-pages. The main branch workflow preserves that path during production deployments. The production homepage was not replaced.
+1. Read the relevant Doop desktop, tablet, and mobile frames and the current production page.
+2. Explore substantial design changes in Doop first. Edit an existing frame unless Tomi asks for a duplicate. Review its screenshot. Do not mark a frame ready for development without Tomi's sign-off.
+3. Implement on a feature branch. Run `npm run build`, inspect the generated diff, and test representative routes in a real browser at all three widths.
+4. Check internal links, images, metadata, keyboard access, focus, and reduced motion. Record actual findings in `docs/DESIGN_AUDIT.md`.
+5. Open a pull request. State what remains a design draft or requires Tomi's content and approval.
 
-To run the preview locally from the repository root:
+## Working with Tomi
 
-    python3 -m http.server 8765
-
-Then open http://127.0.0.1:8765/previews/v9/, /previews/v9/tablet/, or /previews/v9/mobile/. To publish a change to the preview, commit changes under previews/v9 on v9 and push origin v9. Verify the GitHub Actions run and the public URL. A Doop edit alone will not publish code.
-
-The v9 deployment workflow only starts automatically for changes under previews/v9 or to its workflow file. A documentation-only commit can be pushed without changing the live preview.
-
-The v9 export is intentionally a visual prototype. It is not yet a cleaned-up, content-driven production implementation. Reuse design tokens and components when turning it into maintainable code, while checking every page against the canvas.
-
-## Content and existing production features
-
-Use Tomi's current text and public links from main and the content snapshot in this folder. Rearrange content to suit the new layout, but do not replace it with generic portfolio copy. The content snapshot was captured on 7 December 2026; check main for later changes.
-
-Tomi has discussed using Pages CMS so new or edited content can update the front end. That architecture is not in v9. The preview hardcodes its content. Before implementation, define editable content types for pages, work projects, journal entries, photo collections, navigation, social links, and Ask's knowledge base. Project detail needs ordered text and image blocks so the FFCC story can be maintained without losing its narrative image flow.
-
-Main currently includes Google Analytics with measurement ID G-6QTT45PS4S, canonical links, descriptions, Open Graph and Twitter metadata, Person structured data, a sitemap, and Lenis. The preview now mirrors the metadata shape without analytics: every page has a description, self-referencing canonical, Open Graph and Twitter tags at the preview URL, theme colour, and Home carries the Person structured data, all alongside noindex. Analytics stays out of the preview and should be added only when the design is promoted. Replace preview URLs with production URLs and remove noindex at that point.
-
-## Still open
-
-1. Ask is the next page discussed with Tomi. It was envisioned as a conversational way to learn about him, with suggested questions and answers grounded in information he supplies. Its content, source boundaries, privacy choices, response behavior, and implementation are not yet settled. Design the experience before assuming a chatbot backend.
-2. Mobile and tablet versions now exist as designed frames and static per-device exports (390 px with 24 px margins, 834 px with 40 px margins, plus a mobile Menu state). They are not a responsive implementation of one codebase, and the motion details on small screens still need review with Tomi. Tomi cares strongly about mobile usability, so treat these exports as a design checkpoint to refine, not a finished mobile build.
-3. Search was explored in the earlier direction but has not been decided for Grid Direction. Do not add duplicate search controls or treat search as an existing page.
-4. The new direction currently has a dark palette. Whether it also needs a light theme remains a design decision.
-5. Continue refining motion: hover and focus detail, photo viewing transitions, loading states, and keyboard polish. The preview now has Lenis, page dissolve, section reveals, photo fade, and reduced-motion handling, but these are a baseline, not a finished interaction design.
-6. Design or intentionally route the remaining work and journal detail pages. Check the links that currently leave v9 for production.
-7. Create a maintainable content model and Pages CMS workflow once the page designs and editorial fields are settled.
-8. Before replacing main, review every page at desktop, tablet, and mobile against the canvas, test accessibility and performance, then transfer analytics and metadata with correct production URLs.
-
-## How to work with Tomi
-
-Show a concrete page or flow, explain the design reasoning plainly, and invite focused corrections. When Tomi corrects a frame, edit that frame rather than accumulating duplicates unless he asks for an alternative. Keep designs and implementation aligned; do not silently retain CSS from the older site. Preserve the same content where useful, but use new layouts when they better serve this system. Keep the live preview updated only after the canvas direction is clear.
-
-Tomi has not approved these frames for production. Continue shaping the website with him on Doop and v9. Promote to main only when he explicitly chooses to do so.
+Show concrete pages and flows, explain design choices plainly, and handle corrections on the existing frame unless he asks for a new direction. Keep the current site's content where useful, but arrange it for the new system. Tomi is especially particular about mobile behavior, interaction detail, and fidelity between Doop and the deployed site.

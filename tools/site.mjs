@@ -37,6 +37,7 @@ const recent = readJson("content/recent.json");
 const legacy = readJson("content/journal-legacy.json");
 const photos = readJson("content/photos.json");
 const work = readJson("content/work.json");
+const ask = readJson("content/ask.json");
 
 function loadEntries() {
   const dir = path.join(root, "content/journal");
@@ -95,10 +96,11 @@ const NAV = [
   ["/journal/", "Journal"],
   ["/photos/", "Photos"],
   ["/connect/", "Connect"],
+  ["/ask/", "Ask"],
 ];
 
 function headerAndMenu(active) {
-  const nav = NAV.map(
+  const nav = NAV.filter(([href]) => href !== "/ask/").map(
     ([href, label]) => `<a href="${href}"${href === active ? ' aria-current="page"' : ""}>${label}</a>`
   ).join("\n      ");
   const menu = NAV.map(
@@ -113,10 +115,12 @@ function headerAndMenu(active) {
     <a class="site-logo" href="/" aria-label="Tomi Abe home">
       <img src="/assets/images/grid-logo.png" alt="" width="25" height="26">
     </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      ${nav}
-    </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Menu</button>
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="Main navigation">${nav}</nav>
+      <a class="header-ask" href="/ask/"${active === "/ask/" ? ' aria-current="page"' : ""}>Ask</a>
+      <button class="search-trigger" type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search">Search</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Menu</button>
+    </div>
   </header>
 
   <div class="menu-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu-panel hidden>
@@ -124,7 +128,7 @@ function headerAndMenu(active) {
       <a class="site-logo" href="/" aria-label="Tomi Abe home">
         <img src="/assets/images/grid-logo.png" alt="" width="25" height="26">
       </a>
-      <button class="menu-close" type="button" data-menu-close>Close</button>
+      <div class="menu-bar-actions"><button class="search-trigger" type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search">Search</button><button class="menu-close" type="button" data-menu-close>Close</button></div>
     </div>
     <div class="menu-body">
       <nav class="menu-nav" aria-label="Main navigation">
@@ -139,6 +143,16 @@ function headerAndMenu(active) {
       <span>&copy; 2026 Tomi Abe</span>
       <span>${settings.location}</span>
     </footer>
+  </div>
+
+  <div class="search-layer" id="site-search" data-search-layer hidden>
+    <div class="search-backdrop" data-search-close></div>
+    <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search-top"><h2 id="search-title">Search.</h2><button type="button" class="search-close" data-search-close>Close</button></div>
+      <label class="search-label" for="site-search-input">Find something on this site</label>
+      <input id="site-search-input" class="search-input" type="search" autocomplete="off" placeholder="Search work, writing, photos..." data-search-input>
+      <div class="search-results" data-search-results aria-live="polite"></div>
+    </section>
   </div>`;
 }
 
@@ -195,6 +209,92 @@ const footer = `  <footer class="site-footer">
 </body>
 </html>
 `;
+
+function askPage() {
+  const description = "Ask about Tomi Abe's work, writing, background and how to get in touch. Answers link to public pages on this site.";
+  const questions = ask.map((item, i) => `<button class="ask-question" type="button" data-ask-question="${i}"><span class="ask-number">${String(i + 1).padStart(2, "0")}</span><span>${escape(item.question)}</span></button>`).join("\n        ");
+  return `${head({
+    title: "Ask about me | Tomi Abe",
+    description,
+    canonical: "/ask/",
+    ogType: "website",
+    css: ["/css/grid/ask.css"],
+    schema: { "@context": "https://schema.org", "@type": "WebPage", name: "Ask about me", url: "https://tomiabe.com/ask/", description },
+  })}
+<body data-page="ask">
+  ${headerAndMenu("/ask/")}
+  <main id="main">
+    <section class="ask-hero">
+      <h1>Ask about me.</h1>
+      <div class="ask-hero-bottom"><div></div><div><p>Explore the work, places and ideas that have shaped me. Start with a question, or choose one below.</p><p class="ask-public">Answers here are drawn from the public pages of this site.</p></div></div>
+    </section>
+    <section class="ask-area">
+      <div class="ask-rail"><h2>Start here.</h2><p>Choose a question, or write your own. The answer links back to the page it comes from.</p></div>
+      <div class="ask-main">
+        <form class="ask-compose" data-ask-form><label class="ask-label" for="ask-input">Your question</label><input id="ask-input" name="question" type="text" autocomplete="off" placeholder="Ask about work, life or writing" required><button class="ask-submit" type="submit">Ask</button></form>
+        <div class="ask-suggestions">${questions}</div>
+        <div class="ask-answer" data-ask-answer aria-live="polite" hidden></div>
+        <div class="ask-bottom"><p>This first version answers from published information only. More may be added as I share it.</p><a class="text-link" href="/">Explore the site</a></div>
+      </div>
+    </section>
+  </main>
+  <script defer src="/js/ask.js"></script>
+${footer}`;
+}
+
+function applyChrome(html, active) {
+  const re = /<a class="skip-link" href="#main">[\s\S]*?(?=<main\b)/;
+  if (!re.test(html)) throw new Error(`Shared header not found for ${active}`);
+  html = html.replace(re, `${headerAndMenu(active)}\n\n  `);
+  if (!html.includes('src="/js/search.js"')) html = html.replace("</body>", '  <script defer src="/js/search.js"></script>\n</body>');
+  return html;
+}
+
+function searchDocuments() {
+  const files = [];
+  const walk = (directory) => {
+    for (const item of fs.readdirSync(path.join(root, directory), { withFileTypes: true })) {
+      const relative = path.join(directory, item.name);
+      if (item.isDirectory()) walk(relative);
+      else if (item.name === "index.html") files.push(relative);
+    }
+  };
+  files.push("index.html");
+  for (const directory of ["me", "career", "work", "studio", "journal", "photos", "connect", "ask", "logo"]) walk(directory);
+  const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/gi, "'").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  const strip = (s) => decode(s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+  return files.filter((file) => !file.includes("photos/view/") && !["work/all/index.html", "journal/all/index.html"].includes(file)).map((file) => {
+    const html = read(file);
+    const url = file === "index.html" ? "/" : `/${file.replace(/index\.html$/, "")}`;
+    const title = strip(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || url).replace(/ \| Tomi Abe$/, "");
+    const summary = decode(html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || "");
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
+    return { url, title, summary, room: url.split("/")[1] || "home", text: strip(main).slice(0, 6000) };
+  });
+}
+
+function validateContent(entries) {
+  const checkLocal = (value, label) => {
+    if (!value || !value.startsWith("/")) return;
+    const pathname = value.split(/[?#]/)[0];
+    if (!pathname || pathname.includes("..") || pathname.startsWith("//")) throw new Error(`${label}: invalid local address ${value}`);
+    const relative = pathname.slice(1);
+    const file = path.extname(relative) ? path.join(root, relative) : path.join(root, relative, "index.html");
+    if (!fs.existsSync(file)) throw new Error(`${label}: missing local target ${value}`);
+  };
+  if (!settings.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(settings.email)) throw new Error("Site details need a valid email address");
+  if (!Array.isArray(recent) || !Array.isArray(photos) || !Array.isArray(work.projects)) throw new Error("Recent, Photos and Work must be lists");
+  recent.forEach((item, i) => checkLocal(item.url, `Recent item ${i + 1}`));
+  photos.forEach((item, i) => checkLocal(item.image, `Photo ${i + 1}`));
+  checkLocal(work.featured.image, "Featured work image");
+  checkLocal(work.featured.url, "Featured work link");
+  work.projects.forEach((item, i) => checkLocal(item.url, `Work item ${i + 1}`));
+  entries.forEach((entry) => {
+    checkLocal(entry.cover, `Journal cover ${entry.slug}`);
+    entry.figures.forEach((figure) => checkLocal(figure.image, `Journal figure ${entry.slug}`));
+  });
+  ask.forEach((item, i) => item.sources.forEach((source) => checkLocal(source.url, `Ask source ${i + 1}`)));
+}
 
 function articlePage(entry) {
   const title = `${entry.title}${/[.!?]$/.test(entry.title) ? "" : "."}`;
@@ -367,6 +467,9 @@ function applyEmail(html) {
 
 function build() {
   const entries = loadEntries();
+  if (!Array.isArray(ask) || ask.some((item) => !item.question || !item.answer || !Array.isArray(item.sources) || !item.sources.length || item.sources.some((source) => !source.label || !/^\/(?!\/)/.test(source.url)))) {
+    throw new Error("Ask answers need a question, answer and local public source links");
+  }
 
   for (const entry of entries) {
     const dir = path.join("journal", entry.slug);
@@ -438,6 +541,10 @@ function build() {
   connect = replaceRegion(connect, "channels", contactChannels());
   write("connect/index.html", applyEmail(connect));
 
+  fs.mkdirSync(path.join(root, "ask"), { recursive: true });
+  write("ask/index.html", askPage());
+  write("assets/ask-data.json", `${JSON.stringify(ask)}\n`);
+
   // Apply the site email to every remaining page (menu overlay, footers, static pages).
   const staticPages = [
     "me/index.html",
@@ -448,6 +555,24 @@ function build() {
   for (const page of staticPages) {
     if (fs.existsSync(path.join(root, page))) write(page, applyEmail(read(page)));
   }
+
+  const chromePages = [
+    ["index.html", ""],
+    ["me/index.html", "/me/"],
+    ["career/index.html", "/career/"],
+    ["work/index.html", "/work/"],
+    ["work/ffcc/index.html", "/work/"],
+    ["studio/index.html", "/studio/"],
+    ["journal/index.html", "/journal/"],
+    ["journal/tracing-my-logo/index.html", "/journal/"],
+    ["photos/index.html", "/photos/"],
+    ["connect/index.html", "/connect/"],
+    ["ask/index.html", "/ask/"],
+    ...entries.map((entry) => [`journal/${entry.slug}/index.html`, "/journal/"]),
+  ];
+  for (const [page, active] of chromePages) write(page, applyChrome(read(page), active));
+  validateContent(entries);
+  write("assets/search-index.json", `${JSON.stringify(searchDocuments())}\n`);
 
   let sitemap = read("sitemap.xml");
   const journalUrls = entries

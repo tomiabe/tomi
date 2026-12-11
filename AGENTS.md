@@ -5,7 +5,7 @@ Read docs/GRID_DIRECTION_HANDOFF.md for the design intent, page map, deployment 
 ## Scope and source of truth
 
 - `main` is the production site and the source of truth for code. Earlier versions are frozen snapshots: source on the `archive/v1` branch, static builds under `archive/v1` to `archive/v4`.
-- The Doop canvas at https://doop.design/c/8JIRaOUSOZ is the design source of truth. The frames are drafts; the HTML in `archive/v1` is a snapshot of the approved design, not a place to edit.
+- The Doop canvas at https://doop.design/c/8JIRaOUSOZ is the design source of truth. The frames are drafts; `archive/v1` is a frozen earlier snapshot, not a place to edit.
 - Make site changes on `main` through a branch and a pull request. Do not edit the archive snapshots.
 - For substantial layout changes, explore on the canvas first, edit the existing frame unless Tomi asks for a duplicate, then review its screenshot before changing code.
 
