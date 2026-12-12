@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QTT45PS4S"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -9,112 +10,175 @@
     gtag('config', 'G-6QTT45PS4S');
   </script>
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0B0B0D">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f7f6" />
+  <meta name="description" content="Tomi Abe's career across creative technology, design, product, research, and independent practice." />
   <title>Career | Tomi Abe</title>
-  <meta name="description" content="The path so far: technical operations, design, product, and creative technology.">
-  <link rel="canonical" href="https://tomiabe.com/career/">
-  <meta name="author" content="Tomi Abe">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Tomi Abe">
-  <meta property="og:locale" content="en_AU">
-  <meta property="og:title" content="Career | Tomi Abe">
-  <meta property="og:description" content="The path so far: technical operations, design, product, and creative technology.">
-  <meta property="og:url" content="https://tomiabe.com/career/">
-  <meta property="og:image" content="https://tomiabe.com/assets/images/tomi-abe-bw.jpeg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Career | Tomi Abe">
-  <meta name="twitter:description" content="The path so far: technical operations, design, product, and creative technology.">
-  <meta name="twitter:image" content="https://tomiabe.com/assets/images/tomi-abe-bw.jpeg">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
-  <link rel="stylesheet" href="/css/grid.css">
-  <link rel="stylesheet" href="/css/grid/career.css">
+  <link rel="canonical" href="https://tomiabe.com/career/" />
+  <meta name="author" content="Tomi Abe" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tomi Abe" />
+  <meta property="og:locale" content="en_AU" />
+  <meta property="og:title" content="Career | Tomi Abe" />
+  <meta property="og:description" content="Tomi Abe's career across creative technology, design, product, research, and independent practice." />
+  <meta property="og:url" content="https://tomiabe.com/career/" />
+  <meta property="og:image" content="https://tomiabe.com/assets/images/tomi-abe-bw.jpeg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="Black and white portrait of Tomi Abe" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Career | Tomi Abe" />
+  <meta name="twitter:description" content="Tomi Abe's career across creative technology, design, product, research, and independent practice." />
+  <meta name="twitter:image" content="https://tomiabe.com/assets/images/tomi-abe-bw.jpeg" />
+  <meta name="twitter:image:alt" content="Black and white portrait of Tomi Abe" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/fonts/phosphor.css" />
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css" />
+  <link rel="stylesheet" href="/css/home.css?v=20261101e" />
+  <link rel="stylesheet" href="/css/career.css" />
+  <script>
+    try {
+      var choice = localStorage.getItem('tomi-home-theme');
+      document.documentElement.dataset.theme = choice === 'light' || choice === 'dark'
+        ? choice
+        : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
 </head>
-<body data-page="career">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="site-logo" href="/" aria-label="Tomi Abe home">
-      <img src="/assets/images/grid-logo.png" alt="" width="25" height="26">
+  <header class="mobile-header">
+    <a class="mobile-mark" href="/" aria-label="Tomi Abe home">
+      <img class="mark-on-light" src="/assets/logo-dark.png" alt="" />
+      <img class="mark-on-dark" src="/assets/logo-light.png" alt="" />
     </a>
-    <div class="header-actions">
-      <nav class="site-nav" aria-label="Main navigation"><a href="/me/">Me</a>
-      <a href="/career/" aria-current="page">Career</a>
-      <a href="/work/">Work</a>
-      <a href="/studio/">Studio</a>
-      <a href="/journal/">Journal</a>
-      <a href="/photos/">Photos</a>
-      <a href="/connect/">Connect</a></nav>
-      <a class="header-ask" href="/ask/">Ask</a>
-      <button class="search-trigger" type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search">Search</button>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Menu</button>
-    </div>
+    <button class="menu-toggle" type="button" aria-controls="side-nav" aria-expanded="false" data-menu-toggle>
+      <span>Menu</span>
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
   </header>
 
-  <div class="menu-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu-panel hidden>
-    <div class="menu-bar">
-      <a class="site-logo" href="/" aria-label="Tomi Abe home">
-        <img src="/assets/images/grid-logo.png" alt="" width="25" height="26">
+  <div class="site-shell">
+    <aside class="side-nav" id="side-nav" data-rail>
+      <a class="brand-mark" href="/" aria-label="Tomi Abe home">
+        <img class="mark-on-light" src="/assets/logo-dark.png" alt="" />
+        <img class="mark-on-dark" src="/assets/logo-light.png" alt="" />
       </a>
-      <div class="menu-bar-actions"><button class="search-trigger" type="button" data-search-open aria-haspopup="dialog" aria-controls="site-search">Search</button><button class="menu-close" type="button" data-menu-close>Close</button></div>
-    </div>
-    <div class="menu-body">
-      <nav class="menu-nav" aria-label="Main navigation">
-        <a href="/me/"><span class="menu-num">01</span><span class="menu-label">Me</span></a>
-        <a href="/career/" aria-current="page"><span class="menu-num">02</span><span class="menu-label">Career</span></a>
-        <a href="/work/"><span class="menu-num">03</span><span class="menu-label">Work</span></a>
-        <a href="/studio/"><span class="menu-num">04</span><span class="menu-label">Studio</span></a>
-        <a href="/journal/"><span class="menu-num">05</span><span class="menu-label">Journal</span></a>
-        <a href="/photos/"><span class="menu-num">06</span><span class="menu-label">Photos</span></a>
-        <a href="/connect/"><span class="menu-num">07</span><span class="menu-label">Connect</span></a>
-        <a href="/ask/"><span class="menu-num">08</span><span class="menu-label">Ask</span></a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/" data-room-link>Home</a>
+        <a href="/me/" data-room-link>Me</a>
+        <a href="/career/" data-room-link>Career</a>
+        <a href="/work/" data-room-link>Work</a>
+        <a href="/studio/" data-room-link>Studio</a>
+        <a href="/journal/" data-room-link>Journal</a>
+        <a href="/photos/" data-room-link>Photos</a>
+        <a href="/#connect">Connect</a>
       </nav>
-      <div class="menu-say">
-        <span>Say hello</span>
-        <a class="email-link" href="mailto:hello@tomiabe.com">hello@tomiabe.com</a>
+
+      <div class="nav-bottom">
+        <div class="local-time"><span>Sydney</span><time data-live-time></time></div>
+        <div class="theme-controls" role="group" aria-label="Theme">
+          <button type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme"><i class="ph ph-sun" aria-hidden="true"></i></button>
+          <button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme"><i class="ph ph-moon" aria-hidden="true"></i></button>
+          <button type="button" data-theme-choice="system" aria-label="System theme" title="System theme"><i class="ph ph-monitor" aria-hidden="true"></i></button>
+        </div>
       </div>
-    </div>
-    <footer class="site-footer">
-      <span>&copy; 2026 Tomi Abe</span>
-      <span>Sydney, Australia</span>
-    </footer>
+    </aside>
+
+    <main class="main-content career-page" id="main">
+      <section class="career-intro" aria-labelledby="career-title">
+        <h1 id="career-title">Career</h1>
+        <p>I started in technical operations, moved into design and product, and kept following questions that crossed the boundaries between disciplines.</p>
+        <p>Today I work as a principal creative technologist, bringing strategy, design, technology and research together to make complex things clearer and more useful.</p>
+      </section>
+
+      <section class="career-section" aria-labelledby="now-title">
+        <h2 id="now-title">Current work</h2>
+
+        <article class="career-entry">
+          <div class="career-date">2013 to present</div>
+          <div>
+            <h3>Principal Creative Technologist</h3>
+            <p class="career-place">Tomi Abe Studio</p>
+            <p>My independent practice has grown alongside the rest of my career. I lead work across strategy, digital products, brand, research and creative technology, moving from the first question through to something people can use.</p>
+            <a href="/studio/">About the studio</a>
+          </div>
+        </article>
+
+        <article class="career-entry">
+          <div class="career-date">2023 to present</div>
+          <div>
+            <h3>Co-founder, Creative and Technical Lead</h3>
+            <p class="career-place">Susbridge</p>
+            <p>I co-lead the creative and technical side of a consulting practice focused on research, data and communication. Much of my work is about making sound information understandable enough to support a decision.</p>
+            <a href="https://susbridge.xyz/" target="_blank" rel="noopener noreferrer">Visit Susbridge</a>
+          </div>
+        </article>
+
+        <article class="career-entry">
+          <div class="career-date">2023 to present</div>
+          <div>
+            <h3>Co-publisher, Editorial and Platform Lead</h3>
+            <p class="career-place">Susinsight</p>
+            <p>I work across editorial direction, digital product and data storytelling for a platform exploring sustainability through African stories and experiences.</p>
+            <a href="https://susinsight.com/" target="_blank" rel="noopener noreferrer">Visit Susinsight</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="career-section" aria-labelledby="path-title">
+        <h2 id="path-title">The path here</h2>
+
+        <article class="career-entry">
+          <div class="career-date">Recent years</div>
+          <div>
+            <h3>Product, brand and digital work</h3>
+            <p>I worked with teams building marketplaces, financial products, procurement platforms, talent networks and other digital businesses. Those projects taught me to look beyond the interface to the decisions, information and systems underneath it.</p>
+            <a href="/work/">Selected work</a>
+          </div>
+        </article>
+
+        <article class="career-entry">
+          <div class="career-date">Earlier</div>
+          <div>
+            <h3>Design and technical operations</h3>
+            <p>My first role was in technical operations and management information at an insurance company in Lagos. I later moved into digital agency work, building websites, campaigns and brand experiences. Working close to users and real constraints changed the way I design.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="career-section" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div class="education-list">
+          <div><span>2018 to 2020</span><p><strong>Creative Technology</strong><br />University of the West of England</p></div>
+          <div><span>2011 to 2015</span><p><strong>Computer Science</strong><br />Covenant University</p></div>
+        </div>
+        <p>Later study in user experience design and innovation management added to that foundation. Learning through projects, collaborators and experiments has mattered just as much.</p>
+      </section>
+
+      <section class="career-section career-alongside" aria-labelledby="alongside-title">
+        <h2 id="alongside-title">Alongside the work</h2>
+        <p>I have taught, spoken, led workshops and mentored designers and digital professionals. These conversations keep me close to how other people learn and make decisions as the tools around us change.</p>
+        <a href="https://mentorcruise.com/mentor/tomiabe" target="_blank" rel="noopener noreferrer">Mentoring on MentorCruise</a>
+      </section>
+
+      <div class="career-next"><a href="/work/">Continue to Work</a></div>
+      <footer class="footer">&copy; 2026 Tomi Abe</footer>
+    </main>
   </div>
-
-  <div class="search-layer" id="site-search" data-search-layer hidden>
-    <div class="search-backdrop" data-search-close></div>
-    <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
-      <div class="search-top"><h2 id="search-title">Search.</h2><button type="button" class="search-close" data-search-close>Close</button></div>
-      <label class="search-label" for="site-search-input">Find something on this site</label>
-      <input id="site-search-input" class="search-input" type="search" autocomplete="off" placeholder="Search work, writing, photos..." data-search-input>
-      <div class="search-results" data-search-results aria-live="polite"></div>
-    </section>
-  </div>
-
-  <main id="main">
-    <section class="c-hero"><div class="c-hero-top"><h1 class="c-title">The path<br>so far.</h1><p class="c-hero-side">I started in technical operations, moved into design and product, and kept following questions that crossed the boundaries between disciplines.</p></div><div class="c-hero-bottom"><p class="c-hero-small">A career shaped by making, learning and working with people across fields.</p><p class="c-hero-statement">Strategy, design, technology and research belong in the same conversation.</p></div></section>
-    <section class="c-section"><div class="c-section-intro"><h2 class="c-heading">Current work</h2><p class="c-section-deck">Today I work as a principal creative technologist, bringing different disciplines together to make complex things clearer and more useful.</p></div>
-    <div class="c-row"><span class="c-date">2013 to present</span><div><h3 class="c-role">Principal Creative Technologist</h3><p class="c-org">Tomi Abe Studio</p></div><div><p class="c-desc">My independent practice has grown alongside the rest of my career. I lead work across strategy, digital products, brand, research and creative technology, moving from the first question through to something people can use.</p><a class="c-link" href="/studio/">About the studio</a></div></div>
-    <div class="c-row"><span class="c-date">2023 to present</span><div><h3 class="c-role">Co-founder, Creative and Technical Lead</h3><p class="c-org">Susbridge</p></div><div><p class="c-desc">I co-lead the creative and technical side of a consulting practice focused on research, data and communication. Much of my work is about making sound information understandable enough to support a decision.</p><a class="c-link" href="https://susbridge.xyz/">Visit Susbridge</a></div></div>
-    <div class="c-row"><span class="c-date">2023 to present</span><div><h3 class="c-role">Co-publisher, Editorial and Platform Lead</h3><p class="c-org">Susinsight</p></div><div><p class="c-desc">I work across editorial direction, digital product and data storytelling for a platform exploring sustainability through African stories and experiences.</p><a class="c-link" href="https://susinsight.com/">Visit Susinsight</a></div></div></section>
-    <section class="c-section c-path"><div class="c-section-intro"><h2 class="c-heading">The path here</h2><p class="c-section-deck">Each shift added another way to understand the people and systems behind the work.</p></div>
-    <div class="c-row"><span class="c-date">Recent years</span><div><h3 class="c-role">Product, brand and digital work</h3></div><div><p class="c-desc">I worked with teams building marketplaces, financial products, procurement platforms, talent networks and other digital businesses. Those projects taught me to look beyond the interface to the decisions, information and systems underneath it.</p><a class="c-link" href="/work/">Selected work</a></div></div>
-    <div class="c-row"><span class="c-date">Earlier</span><div><h3 class="c-role">Design and technical operations</h3></div><div><p class="c-desc">My first role was in technical operations and management information at an insurance company in Lagos. I later moved into digital agency work, building websites, campaigns and brand experiences. Working close to users and real constraints changed the way I design.</p></div></div></section>
-    <section class="c-section c-education"><h2 class="c-heading">Education</h2><div class="c-education-main"><div class="c-degree"><span class="c-degree-year">2018 to 2020</span><h3>Creative Technology</h3><p>University of the West of England</p></div><div class="c-degree"><span class="c-degree-year">2011 to 2015</span><h3>Computer Science</h3><p>Covenant University</p></div><p class="c-education-note">Later study in user experience design and innovation management added to that foundation. Learning through projects, collaborators and experiments has mattered just as much.</p></div></section>
-    <section class="c-along"><h2 class="c-heading">Alongside the work</h2><div class="c-along-main"><p>I have taught, spoken, led workshops and mentored designers and digital professionals.</p><p class="c-along-meta">These conversations keep me close to how other people learn and make decisions as the tools around us change.</p><a class="c-link" href="https://mentorcruise.com/mentor/tomiabe">Mentoring on MentorCruise</a></div></section>
-  </main>
-
-  <footer class="site-footer">
-    <span>&copy; 2026 Tomi Abe</span>
-    <span>Sydney, Australia</span>
-  </footer>
 
   <script defer src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-  <script defer src="/js/site.js"></script>
-  <script defer src="/js/search.js"></script>
+  <script defer src="/js/home.js"></script>
+  <script defer src="/js/logo-mark.js"></script>
+  <script defer src="/js/logo-activity.js"></script>
+  <script defer src="/js/nav-mark.js"></script>
 </body>
 </html>

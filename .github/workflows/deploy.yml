@@ -17,19 +17,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Build pages from content
+      - name: Check archive indexing rules
         run: |
-          npm ci
-          npm run build
+          python3 - <<'PY'
+          from pathlib import Path
+          for version in ('v1', 'v2', 'v3', 'v4'):
+              pages = list((Path('archive') / version).rglob('*.html'))
+              if not pages:
+                  raise SystemExit(f'{version} has no HTML pages')
+              for page in pages:
+                  html = page.read_text()
+                  if 'name="robots"' not in html or 'noindex' not in html:
+                      raise SystemExit(f'Missing noindex: {page}')
+          if '/archive/' in Path('sitemap.xml').read_text():
+              raise SystemExit('Archive URLs must not appear in the sitemap')
+          PY
       - name: Prepare static site
         run: |
           mkdir -p _site _site/archive
           cp index.html CNAME robots.txt sitemap.xml favicon.png apple-touch-icon.png _site/
-          cp -R assets css js me career work studio journal photos connect ask logo _site/
+          cp -R assets content css js me career work studio journal photos logo _site/
           cp -R archive/v1 archive/v2 archive/v3 archive/v4 _site/archive/
       - name: Publish production site
         uses: JamesIves/github-pages-deploy-action@v4

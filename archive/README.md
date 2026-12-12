@@ -1,6 +1,6 @@
 # Archive
 
-Static snapshots of earlier versions, numbered newest first. Published snapshots live at `/archive/vN/` and every HTML page is marked `noindex, nofollow, noarchive`. They are public but unlisted, and the URLs are not secret or access controlled.
+Static snapshots of site versions, numbered newest first. Published snapshots live at `/archive/vN/` and every HTML page is marked `noindex, nofollow, noarchive`. They are public but unlisted, and the URLs are not secret or access controlled.
 
 | Snapshot | Source |
 | --- | --- |

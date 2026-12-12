@@ -1,24 +1,15 @@
 # Tomi Abe
 
-This is the personal website of Tomi Abe.
+This is the personal website of Tomi Abe at https://tomiabe.com/.
 
-It is Tomi's home on the internet: a place for his story, notes, writing, photographs, work, and links to the other things he is building.
+The root site uses the earlier light and dark design restored from commit `10d71e94`. It includes Tomi's story, career, work, studio, journal, photos, and living logo. Its original analytics, search metadata, structured data, Lenis scrolling, and interactions are part of the restored source.
 
-Visit: https://tomiabe.com
+## Archives
 
-## Grid Direction
+The four public snapshots are served at `/archive/v1/` through `/archive/v4/`. They are excluded from the sitemap and every archived HTML page has a `noindex` robots tag. See [archive/README.md](archive/README.md) for the version map.
 
-The Grid Direction design is now the production site. The design history is documented in docs/GRID_DIRECTION_HANDOFF.md, and older designs are archived under https://tomiabe.com/archive/.
+`archive/v1` contains the responsive Grid Direction site with Ask and Search. Its source is also preserved on the `archive/v1` branch. The Doop design canvas is https://doop.design/c/8JIRaOUSOZ.
 
-## Editing content
+## Local preview
 
-Pages CMS edits the files in content/ according to .pages.yml; connect the repository at app.pagescms.org. Every push to main runs `npm ci && npm run build` (tools/site.mjs) before publishing to GitHub Pages, so edits go live after the deploy workflow completes.
-
-- Journal posts: content/journal/*.md. The file name becomes the URL slug. The body is Markdown; put `[[figures]]` on its own line to place the image pair from the front matter's figures list.
-- Older journal entries: content/journal-legacy.json (links to the existing article pages), shown on the Journal index after the Markdown entries.
-- Photos: content/photos.json. Order is display order; viewer pages, counts and sitemap entries are generated.
-- Work: content/work.json (featured project and project rows).
-- Home "Recently" and Connect channels: content/recent.json and content/settings.json.
-- Ask: content/ask.json. Each answer has a question, matching words, an answer, and local public source links. Search indexes the generated site pages on each build.
-
-Build locally with `npm ci && npm run build`, then preview with `npm run dev`. The build checks local CMS links and assets. Ask currently matches a small set of published answers, and does not call an AI service.
+Run `npm ci` and `npm run dev`. A push to `main` publishes the root site and the four archive snapshots through GitHub Pages.
