@@ -4,9 +4,9 @@ Static snapshots of earlier versions, numbered newest first. Published snapshots
 
 | Snapshot | Source |
 | --- | --- |
-| [V1](v1/) | Grid Direction design, exported per device from the Doop canvas. This design is now the production site; the source is preserved on the `archive/v1` branch. |
+| [V1](v1/) | Grid Direction site with the Ask and Search update. The source is preserved on the `archive/v1` branch. |
 | [V2](v2/) | The neutral inbox-inspired redesign, source commit `ee2bbc98` on the retired `v8` branch |
-| [V3](v3/) | Previous production `main` at `10d71e94` |
+| [V3](v3/) | Production design restored from commit `10d71e94` |
 | [V4](v4/) | `archive/old` from the former `v2` branch at `d5b28ec2`, with additional images retained from the equivalent V5 preview. The equivalent source is preserved in `main` history at `d671cd51`. |
 
 Snapshot copies have path adjustments for their subdirectories. The React snapshots are static builds and do not include the old editing backend or environment files. Directories for their known client-side routes contain the same entry page so refreshes work on GitHub Pages.

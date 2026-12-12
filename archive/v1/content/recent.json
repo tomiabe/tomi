@@ -1,0 +1,5 @@
+[
+  { "room": "Photos", "title": "Views from Sydney", "url": "/archive/v1/photos/", "date": "2026-11-24", "external": false },
+  { "room": "Journal", "title": "Tracing my logo", "url": "/archive/v1/journal/tracing-my-logo/", "date": "2026-11-23", "external": false },
+  { "room": "Studio", "title": "Canvas", "url": "https://canvas.tomiabe.com", "date": "2026-11-18", "external": true }
+]
