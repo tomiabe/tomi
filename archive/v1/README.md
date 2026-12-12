@@ -1,24 +1,5 @@
-# Grid direction preview
+# Grid Direction archive
 
-Desktop, tablet, and mobile previews exported from the Doop Grid Direction canvas (desktop on 8 December 2026, tablet and mobile on 9 December 2026).
-The current production site stays on `main`. This preview is intentionally unlisted and marked noindex.
+This is a static copy of the Grid Direction site, including the public Ask and Search update. It is served at `/archive/v1/`. Its HTML, CSS, JavaScript, content data, and assets use paths beneath that prefix so the archive works independently of the current production design.
 
-Layouts are static per-device exports, not a responsive codebase. Routes:
-
-| Device | Root | Width |
-| --- | --- | --- |
-| Desktop | /archive/v1/ | 1440 px |
-| Tablet | /archive/v1/tablet/ | 834 px |
-| Mobile | /archive/v1/mobile/ | 390 px |
-
-Each device has Home, Me, Career, Work, FFCC, Studio, Journal, Tracing my logo, Photos with nine viewer states, and Connect. Mobile also has a Menu open state at /archive/v1/mobile/menu/. Ask and any light theme are still being designed.
-
-Type this locally from the repository root:
-
-    python3 -m http.server 8765
-
-Then open http://127.0.0.1:8765/archive/v1/, /tablet/, or /mobile/.
-
-Shared behaviour lives in assets/preview.js and assets/preview.css: one frame-ID route map covering all three devices, device prefix detection so internal links stay on the current device, a mobile-only menu route, photo viewer controls with keyboard support, Lenis smooth scrolling, page dissolve on internal navigation, scroll reveals, and reduced-motion fallbacks. Every page carries description, canonical, Open Graph, and Twitter metadata at the preview URL and stays noindex. Analytics is intentionally absent until the design is promoted to production.
-
-For project context, design decisions, page status, and the next steps, read ../../docs/GRID_DIRECTION_HANDOFF.md.
+Every HTML page has `noindex, nofollow, noarchive`. This is a public archive, so the URL is accessible to anyone who has it. The corresponding source is preserved on the `archive/v1` branch.

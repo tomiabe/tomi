@@ -10,8 +10,7 @@
   <url><loc>https://tomiabe.com/studio/</loc></url>
   <url><loc>https://tomiabe.com/journal/</loc></url>
   <url><loc>https://tomiabe.com/journal/all/</loc></url>
-  <!-- cms:journal-sitemap -->
-    <url><loc>https://tomiabe.com/journal/tracing-my-logo/</loc></url>
+  <url><loc>https://tomiabe.com/journal/tracing-my-logo/</loc></url>
   <url><loc>https://tomiabe.com/journal/a-place-to-begin/</loc></url>
   <url><loc>https://tomiabe.com/journal/building-nairawatch/</loc></url>
   <url><loc>https://tomiabe.com/journal/part-2-three-years-later/</loc></url>
@@ -21,19 +20,6 @@
   <url><loc>https://tomiabe.com/journal/bristol-interiors/</loc></url>
   <url><loc>https://tomiabe.com/journal/hacking-for-artists/</loc></url>
   <url><loc>https://tomiabe.com/journal/how-did-i-get-here/</loc></url>
-<!-- cms:end:journal-sitemap -->
   <url><loc>https://tomiabe.com/photos/</loc></url>
-  <!-- cms:photos-sitemap -->
-    <url><loc>https://tomiabe.com/photos/view/01/</loc></url>
-  <url><loc>https://tomiabe.com/photos/view/02/</loc></url>
-  <url><loc>https://tomiabe.com/photos/view/03/</loc></url>
-  <url><loc>https://tomiabe.com/photos/view/04/</loc></url>
-  <url><loc>https://tomiabe.com/photos/view/05/</loc></url>
-  <url><loc>https://tomiabe.com/photos/view/06/</loc></url>
-  <url><loc>https://tomiabe.com/photos/view/07/</loc></url>
-  <url><loc>https://tomiabe.com/photos/view/08/</loc></url>
-  <url><loc>https://tomiabe.com/photos/view/09/</loc></url>
-<!-- cms:end:photos-sitemap -->
-  <url><loc>https://tomiabe.com/connect/</loc></url>
   <url><loc>https://tomiabe.com/logo/</loc></url>
 </urlset>

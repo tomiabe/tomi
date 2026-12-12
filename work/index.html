@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QTT45PS4S"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -9,96 +10,181 @@
     gtag('config', 'G-6QTT45PS4S');
   </script>
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0B0B0D">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f7f6" />
+  <meta name="description" content="Selected work by Tomi Abe across publishing, data, digital products, marketplaces, and services." />
   <title>Work | Tomi Abe</title>
-  <meta name="description" content="Selected work with teams, clients and collaborators across design, technology and media.">
-  <link rel="canonical" href="https://tomiabe.com/work/">
-  <meta name="author" content="Tomi Abe">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Tomi Abe">
-  <meta property="og:locale" content="en_AU">
-  <meta property="og:title" content="Work | Tomi Abe">
-  <meta property="og:description" content="Selected work with teams, clients and collaborators across design, technology and media.">
-  <meta property="og:url" content="https://tomiabe.com/work/">
-  <meta property="og:image" content="https://tomiabe.com/assets/images/grid/susinsight.jpg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Work | Tomi Abe">
-  <meta name="twitter:description" content="Selected work with teams, clients and collaborators across design, technology and media.">
-  <meta name="twitter:image" content="https://tomiabe.com/assets/images/grid/susinsight.jpg">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
-  <link rel="stylesheet" href="/css/grid.css">
-  <link rel="stylesheet" href="/css/grid/work.css">
+  <link rel="canonical" href="https://tomiabe.com/work/" />
+  <meta name="author" content="Tomi Abe" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tomi Abe" />
+  <meta property="og:locale" content="en_AU" />
+  <meta property="og:title" content="Work | Tomi Abe" />
+  <meta property="og:description" content="Selected work by Tomi Abe across publishing, data, digital products, marketplaces, and services." />
+  <meta property="og:url" content="https://tomiabe.com/work/" />
+  <meta property="og:image" content="https://tomiabe.com/assets/images/tomi-abe-bw.jpeg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="Black and white portrait of Tomi Abe" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Work | Tomi Abe" />
+  <meta name="twitter:description" content="Selected work by Tomi Abe across publishing, data, digital products, marketplaces, and services." />
+  <meta name="twitter:image" content="https://tomiabe.com/assets/images/tomi-abe-bw.jpeg" />
+  <meta name="twitter:image:alt" content="Black and white portrait of Tomi Abe" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/fonts/phosphor.css" />
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css" />
+  <link rel="stylesheet" href="/css/home.css?v=20261101e" />
+  <link rel="stylesheet" href="/css/work.css?v=20261101e" />
+  <script>
+    try {
+      var choice = localStorage.getItem('tomi-home-theme');
+      document.documentElement.dataset.theme = choice === 'light' || choice === 'dark'
+        ? choice
+        : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
 </head>
-<body data-page="work">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="site-logo" href="/" aria-label="Tomi Abe home">
-      <img src="/assets/images/grid-logo.png" alt="" width="25" height="26">
+  <header class="mobile-header">
+    <a class="mobile-mark" href="/" aria-label="Tomi Abe home">
+      <img class="mark-on-light" src="/assets/logo-dark.png" alt="" />
+      <img class="mark-on-dark" src="/assets/logo-light.png" alt="" />
     </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="/me/">Me</a>
-      <a href="/career/">Career</a>
-      <a href="/work/" aria-current="page">Work</a>
-      <a href="/studio/">Studio</a>
-      <a href="/journal/">Journal</a>
-      <a href="/photos/">Photos</a>
-      <a href="/connect/">Connect</a>
-    </nav>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>Menu</button>
+    <button class="menu-toggle" type="button" aria-controls="side-nav" aria-expanded="false" data-menu-toggle>
+      <span>Menu</span>
+      <i class="ph ph-list" aria-hidden="true"></i>
+    </button>
   </header>
 
-  <div class="menu-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu-panel hidden>
-    <div class="menu-bar">
-      <a class="site-logo" href="/" aria-label="Tomi Abe home">
-        <img src="/assets/images/grid-logo.png" alt="" width="25" height="26">
+  <div class="site-shell">
+    <aside class="side-nav" id="side-nav" data-rail>
+      <a class="brand-mark" href="/" aria-label="Tomi Abe home">
+        <img class="mark-on-light" src="/assets/logo-dark.png" alt="" />
+        <img class="mark-on-dark" src="/assets/logo-light.png" alt="" />
       </a>
-      <button class="menu-close" type="button" data-menu-close>Close</button>
-    </div>
-    <div class="menu-body">
-      <nav class="menu-nav" aria-label="Main navigation">
-        <a href="/me/"><span class="menu-num">01</span><span class="menu-label">Me</span></a>
-        <a href="/career/"><span class="menu-num">02</span><span class="menu-label">Career</span></a>
-        <a href="/work/" aria-current="page"><span class="menu-num">03</span><span class="menu-label">Work</span></a>
-        <a href="/studio/"><span class="menu-num">04</span><span class="menu-label">Studio</span></a>
-        <a href="/journal/"><span class="menu-num">05</span><span class="menu-label">Journal</span></a>
-        <a href="/photos/"><span class="menu-num">06</span><span class="menu-label">Photos</span></a>
-        <a href="/connect/"><span class="menu-num">07</span><span class="menu-label">Connect</span></a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/" data-room-link>Home</a>
+        <a href="/me/" data-room-link>Me</a>
+        <a href="/career/" data-room-link>Career</a>
+        <a href="/work/" data-room-link>Work</a>
+        <a href="/studio/" data-room-link>Studio</a>
+        <a href="/journal/" data-room-link>Journal</a>
+        <a href="/photos/" data-room-link>Photos</a>
+        <a href="/#connect">Connect</a>
       </nav>
-      <div class="menu-say">
-        <span>Say hello</span>
-        <a class="email-link" href="mailto:hello@tomiabe.com">hello@tomiabe.com</a>
+
+      <div class="nav-bottom">
+        <div class="local-time"><span>Sydney</span><time data-live-time></time></div>
+        <div class="theme-controls" role="group" aria-label="Theme">
+          <button type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme"><i class="ph ph-sun" aria-hidden="true"></i></button>
+          <button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme"><i class="ph ph-moon" aria-hidden="true"></i></button>
+          <button type="button" data-theme-choice="system" aria-label="System theme" title="System theme"><i class="ph ph-monitor" aria-hidden="true"></i></button>
+        </div>
       </div>
-    </div>
-    <footer class="site-footer">
-      <span>&copy; 2026 Tomi Abe</span>
-      <span>Sydney, Australia</span>
-    </footer>
+    </aside>
+
+    <main class="main-content work-page" id="main">
+      <section class="work-intro" aria-labelledby="work-title">
+        <h1 id="work-title">Work</h1>
+        <p>Selected engagements across products, platforms, publishing and marketplaces. Each one began with a different problem and called for a different mix of research, strategy, design and technology.</p>
+      </section>
+
+      <section class="work-selection" aria-labelledby="selected-title">
+        <h2 id="selected-title">Selected engagements</h2>
+        <div class="project-grid">
+          <article class="project" id="susinsight">
+            <div class="project-visual visual-susinsight">
+              <canvas class="project-signal" data-signal-field aria-hidden="true"></canvas>
+              <span class="project-icons" aria-hidden="true"><i class="ph ph-newspaper"></i><i class="ph ph-rss"></i></span>
+              <span class="visual-label">Sustainability journalism</span>
+            </div>
+            <div class="project-meta"><span class="project-dates"><time datetime="2023">2023</time> to present</span> <span>Creative and Platform Lead</span></div>
+            <h3>Susinsight</h3>
+            <p>Building the creative and digital foundations for sustainability journalism and intelligence across Africa.</p>
+          </article>
+
+          <article class="project" id="wecollect">
+            <div class="project-visual visual-wecollect">
+              <canvas class="project-signal" data-signal-field aria-hidden="true"></canvas>
+              <span class="project-icons" aria-hidden="true"><i class="ph ph-database"></i><i class="ph ph-map-pin"></i></span>
+              <span class="visual-label">Field data infrastructure</span>
+            </div>
+            <div class="project-meta"><span class="project-dates"><time datetime="2024">2024</time> to <time datetime="2025">2025</time></span> <span>Brand and Digital Consultant</span></div>
+            <h3>WeCollect</h3>
+            <p>Positioning, product experience and digital communication for a company turning field data into useful intelligence.</p>
+          </article>
+
+          <article class="project" id="zeproc">
+            <div class="project-visual visual-zeproc">
+              <canvas class="project-signal" data-signal-field aria-hidden="true"></canvas>
+              <span class="project-icons" aria-hidden="true"><i class="ph ph-factory"></i><i class="ph ph-package"></i></span>
+              <span class="visual-label">Industrial procurement</span>
+            </div>
+            <div class="project-meta"><span class="project-dates"><time datetime="2023">2023</time> to <time datetime="2024">2024</time></span> <span>Product Design Consultant</span></div>
+            <h3>Zeproc</h3>
+            <p>Research and product design for a B2B marketplace, making complex buying journeys clearer for industrial customers.</p>
+          </article>
+
+          <article class="project" id="translayte">
+            <div class="project-visual visual-translayte">
+              <canvas class="project-signal" data-signal-field aria-hidden="true"></canvas>
+              <span class="project-icons" aria-hidden="true"><i class="ph ph-translate"></i><i class="ph ph-seal-check"></i></span>
+              <span class="visual-label">Certified translation</span>
+            </div>
+            <div class="project-meta"><span class="project-dates"><time datetime="2023">2023</time> to <time datetime="2024">2024</time></span> <span>Growth Design Consultant</span></div>
+            <h3>Translayte</h3>
+            <p>Improving the customer journey for certified translation, with a focus on trust, clarity and conversion.</p>
+          </article>
+
+          <article class="project" id="fairbnb">
+            <div class="project-visual visual-fairbnb">
+              <canvas class="project-signal" data-signal-field aria-hidden="true"></canvas>
+              <span class="project-icons" aria-hidden="true"><i class="ph ph-house"></i><i class="ph ph-leaf"></i></span>
+              <span class="visual-label">Community-led travel</span>
+            </div>
+            <div class="project-meta"><span class="project-dates"><time datetime="2022">2022</time> to <time datetime="2023">2023</time></span> <span>Brand and Product Consultant</span></div>
+            <h3>Fairbnb</h3>
+            <p>Brand story and booking experience for a travel marketplace connecting visits with local community projects.</p>
+          </article>
+
+          <article class="project" id="eze">
+            <div class="project-visual visual-eze">
+              <canvas class="project-signal" data-signal-field aria-hidden="true"></canvas>
+              <span class="project-icons" aria-hidden="true"><i class="ph ph-cpu"></i><i class="ph ph-shopping-bag"></i></span>
+              <span class="visual-label">Wholesale electronics</span>
+            </div>
+            <div class="project-meta"><span class="project-dates"><time datetime="2020">2020</time> to <time datetime="2021">2021</time></span> <span>Brand and Product Design Lead</span></div>
+            <h3>Eze</h3>
+            <p>Building the design function and a more consistent buying and selling experience for wholesale electronics.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="work-outro" aria-labelledby="more-title">
+        <h2 id="more-title">More than one kind of work</h2>
+        <p>These projects are a selection. My practice has also taken me through energy, financial services, research, media and early-stage ventures. What connects them is the need to make something complicated easier to understand and use.</p>
+        <p class="work-more-links"><a href="/work/all/">Browse all work</a> <a href="/studio/">Continue to Studio</a></p>
+      </section>
+
+      <footer class="footer">&copy; 2026 Tomi Abe</footer>
+    </main>
   </div>
 
-  <main id="main">
-    <section class="w-hero"><h1>Work, across<br>disciplines.</h1><div class="w-hero-bottom"><p class="w-hero-small">Selected engagements</p><p>Products, platforms, publishing and marketplaces. Each began with a different problem and called for a different mix of research, strategy, design and technology.</p></div></section>
-    <section class="w-feature" id="susinsight"><div class="w-heading-line"><h2>Current focus</h2><span><!-- cms:work-period -->2023 to present<!-- cms:end:work-period --></span></div><!-- cms:work-featured -->
-    <div class="w-feature-layout"><img loading="lazy" decoding="async" src="/assets/images/grid/xlog5qlg3g.jpg" alt="Susinsight editorial platform"><div class="w-feature-copy"><span class="w-type">Sustainability journalism</span><h3>Susinsight</h3><p>Building the creative and digital foundations for sustainability journalism and intelligence across Africa.</p><div class="w-feature-meta"><span>2023 to present</span><span>Creative and Platform Lead</span></div><a href="#susinsight">Read the project</a></div></div>
-  <!-- cms:end:work-featured --></section>
-    <section class="w-list"><div class="w-list-head"><h2>More work</h2><p>The rest of the selected engagements, from recent product and brand work to an early digital media campaign.</p></div><!-- cms:work-rows -->
-    <article class="w-row"><span class="w-num">01</span><div><h3>WeCollect</h3><span class="w-cat">Field data infrastructure</span></div><p class="w-desc">Positioning, product experience and digital communication for a company turning field data into useful intelligence.</p><div class="w-meta"><span>2024 to 2025</span><span>Brand and Digital Consultant</span></div></article><article class="w-row"><span class="w-num">02</span><div><h3>Culerson</h3><span class="w-cat">Energy advisory</span></div><p class="w-desc">Giving a technically complex energy practice a credible identity, a clearer story, and a site the team can keep using.</p><div class="w-meta"><span>2024 to 2025</span><span>Brand and Digital Consultant</span></div></article><article class="w-row"><span class="w-num">03</span><div><h3>Zeproc</h3><span class="w-cat">Industrial procurement</span></div><p class="w-desc">Research and product design for a B2B marketplace, making complex buying journeys clearer for industrial customers.</p><div class="w-meta"><span>2023 to 2024</span><span>Product Design Consultant</span></div></article><article class="w-row"><span class="w-num">04</span><div><h3>Translayte</h3><span class="w-cat">Certified translation</span></div><p class="w-desc">Improving the customer journey for certified translation, with a focus on trust, clarity and conversion.</p><div class="w-meta"><span>2023 to 2024</span><span>Growth Design Consultant</span></div></article><article class="w-row"><span class="w-num">05</span><div><h3>Fairbnb</h3><span class="w-cat">Community-led travel</span></div><p class="w-desc">Brand story and booking experience for a travel marketplace connecting visits with local community projects.</p><div class="w-meta"><span>2022 to 2023</span><span>Brand and Product Consultant</span></div></article><article class="w-row"><span class="w-num">06</span><div><h3>Eze</h3><span class="w-cat">Wholesale electronics</span></div><p class="w-desc">Building the design function and a more consistent buying and selling experience for wholesale electronics.</p><div class="w-meta"><span>2020 to 2021</span><span>Brand and Product Design Lead</span></div></article><article class="w-row"><span class="w-num">07</span><div><h3>Football Fans Chant Competition</h3><span class="w-cat">Digital media campaign</span></div><p class="w-desc">Helping MTN capitalize on the 2014 FIFA World Cup season.</p><div class="w-meta"><span>2014</span><span>Designer at Grappleline</span><span><a href="/work/ffcc/">Read the project</a></span></div></article>
-  <!-- cms:end:work-rows --></section>
-    <section class="w-close"><h2>More than one kind of work</h2><p>These projects are a selection. My practice has also taken me through energy, financial services, research, media and early-stage ventures. What connects them is the need to make something complicated easier to understand and use.</p></section>
-  </main>
-
-  <footer class="site-footer">
-    <span>&copy; 2026 Tomi Abe</span>
-    <span>Sydney, Australia</span>
-  </footer>
-
   <script defer src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-  <script defer src="/js/site.js"></script>
+  <script defer src="/js/home.js"></script>
+  <script defer src="/js/logo-mark.js"></script>
+  <script defer src="/js/logo-activity.js"></script>
+  <script defer src="/js/nav-mark.js"></script>
+  <script defer src="/js/work.js?v=20261101b"></script>
 </body>
 </html>

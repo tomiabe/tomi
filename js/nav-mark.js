@@ -137,44 +137,21 @@
     if (frameId === null) frameId = window.requestAnimationFrame(tick);
   }
 
-  if (paths.length) {
-    activity.onNewEvent(trigger);
-    activity.start();
-  }
+  if (paths.length) activity.onNewEvent(trigger);
 
   var baseFigurePath = document.querySelector("[data-logo-base] path");
-  var rippleFigure = document.querySelector("[data-logo-ripple]");
-  var rippleFigurePath = rippleFigure ? rippleFigure.querySelector("path") : null;
+  var rippleFigurePath = document.querySelector("[data-logo-ripple] path");
   if (baseFigurePath) baseFigurePath.setAttribute("d", baseData);
 
   if (rippleFigurePath) {
     var FIGURE_DURATION = 2600;
-    var FIGURE_PAUSE = 2200;
+    var FIGURE_PAUSE = 400;
     var figureStart = null;
     var figureFrame = null;
-    var figureVisible = false;
-
-    function stopFigure() {
-      if (figureFrame !== null) window.cancelAnimationFrame(figureFrame);
-      figureFrame = null;
-      figureStart = null;
-      rippleFigurePath.setAttribute(
-        "d",
-        motionQuery.matches ? ripplePath(0.5, 0.2, FIGURE_AMPLITUDE) : baseData
-      );
-    }
-
-    function startFigure() {
-      if (motionQuery.matches || !figureVisible || document.visibilityState !== "visible") return;
-      if (figureFrame === null) {
-        figureStart = null;
-        figureFrame = window.requestAnimationFrame(animateFigure);
-      }
-    }
 
     function animateFigure(now) {
       figureFrame = null;
-      if (motionQuery.matches || !figureVisible || document.visibilityState !== "visible") {
+      if (document.visibilityState !== "visible") {
         figureStart = null;
         rippleFigurePath.setAttribute("d", baseData);
         return;
@@ -187,37 +164,24 @@
       figureFrame = window.requestAnimationFrame(animateFigure);
     }
 
-    if (motionQuery.matches) {
+    if (!motionQuery.matches) {
+      figureFrame = window.requestAnimationFrame(animateFigure);
+      if (motionQuery.addEventListener) {
+        motionQuery.addEventListener("change", function (event) {
+          if (event.matches) {
+            if (figureFrame !== null) window.cancelAnimationFrame(figureFrame);
+            figureFrame = null;
+            rippleFigurePath.setAttribute("d", baseData);
+          } else if (figureFrame === null) {
+            figureStart = null;
+            figureFrame = window.requestAnimationFrame(animateFigure);
+          }
+        });
+      }
+    } else {
       rippleFigurePath.setAttribute("d", ripplePath(0.5, 0.2, FIGURE_AMPLITUDE));
     }
-
-    if ("IntersectionObserver" in window) {
-      var figureObserver = new IntersectionObserver(function (entries) {
-        var entry = entries[entries.length - 1];
-        figureVisible = Boolean(entry && entry.isIntersecting);
-        if (figureVisible) startFigure();
-        else stopFigure();
-      }, { rootMargin: "120px 0px" });
-      figureObserver.observe(rippleFigure);
-    } else {
-      figureVisible = true;
-      startFigure();
-    }
-
-    document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible") startFigure();
-      else stopFigure();
-    });
-
-    if (motionQuery.addEventListener) {
-      motionQuery.addEventListener("change", function (event) {
-        if (event.matches) {
-          stopFigure();
-          rippleFigurePath.setAttribute("d", ripplePath(0.5, 0.2, FIGURE_AMPLITUDE));
-        } else {
-          startFigure();
-        }
-      });
-    }
   }
+
+  activity.start();
 })();
