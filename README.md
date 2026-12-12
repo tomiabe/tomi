@@ -1,24 +1,7 @@
-# Tomi Abe
+# Grid Direction source archive
 
-This is the personal website of Tomi Abe.
+This branch preserves the responsive Grid Direction website, including Ask and Search, before the v3 design returned to production at https://tomiabe.com/.
 
-It is Tomi's home on the internet: a place for his story, notes, writing, photographs, work, and links to the other things he is building.
+The public snapshot is https://tomiabe.com/archive/v1/. The `archive/v1/` directory in this branch contains the prefixed static files that are published from `main`. Its pages carry `noindex, nofollow, noarchive`.
 
-Visit: https://tomiabe.com
-
-## Grid Direction
-
-The Grid Direction design is now the production site. The design history is documented in docs/GRID_DIRECTION_HANDOFF.md, and older designs are archived under https://tomiabe.com/archive/.
-
-## Editing content
-
-Pages CMS edits the files in content/ according to .pages.yml; connect the repository at app.pagescms.org. Every push to main runs `npm ci && npm run build` (tools/site.mjs) before publishing to GitHub Pages, so edits go live after the deploy workflow completes.
-
-- Journal posts: content/journal/*.md. The file name becomes the URL slug. The body is Markdown; put `[[figures]]` on its own line to place the image pair from the front matter's figures list.
-- Older journal entries: content/journal-legacy.json (links to the existing article pages), shown on the Journal index after the Markdown entries.
-- Photos: content/photos.json. Order is display order; viewer pages, counts and sitemap entries are generated.
-- Work: content/work.json (featured project and project rows).
-- Home "Recently" and Connect channels: content/recent.json and content/settings.json.
-- Ask: content/ask.json. Each answer has a question, matching words, an answer, and local public source links. Search indexes the generated site pages on each build.
-
-Build locally with `npm ci && npm run build`, then preview with `npm run dev`. The build checks local CMS links and assets. Ask currently matches a small set of published answers, and does not call an AI service.
+The design canvas is https://doop.design/c/8JIRaOUSOZ. Read `docs/GRID_DIRECTION_HANDOFF.md` for the page map and design rules. To work on this source, run `npm ci`, `npm run build`, and `npm run dev`. Updating this branch alone does not publish a new archive snapshot.

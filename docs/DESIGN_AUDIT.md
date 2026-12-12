@@ -1,8 +1,8 @@
-# Grid Direction implementation audit
+# Grid Direction archive implementation audit
 
-Checked 11 December 2026 on `feat/grid-ask-search-handoff`. The Doop canvas is the visual reference. This report distinguishes measured checks from visual judgement.
+Checked 11 December 2026 before Grid Direction moved to `/archive/v1/`. Routes in the table are relative to that archive prefix. The Doop canvas is the visual reference. This report distinguishes measured checks from visual judgement.
 
-## Current pages
+## Archived Grid pages
 
 | Page | Desktop, tablet, mobile route check | Canvas coverage |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ For every route above, a real browser at 1440, 834, and 390 px found zero horizo
 
 ## Remaining limits
 
-- The Doop frames are drafts. A pull request can be reviewed against them before production changes.
+- The Doop frames remain drafts. Review them before changing the archived direction.
 - Legacy Journal article pages and older Work detail routes retain their former design. They are not part of the current grid page set and need individual canvas designs if they are to be restyled.
-- Pages CMS configuration and the deploy workflow are present in the repo. Connection to the external Pages CMS account and a publish through its UI have not been verified.
+- Pages CMS configuration is preserved on the `archive/v1` source branch. Connection to the external Pages CMS account and a publish through its UI have not been verified.
 - Ask is a public Q&A matcher. A true conversational service needs a knowledge base, content boundaries, and a service choice from Tomi before it can be designed and built responsibly.
