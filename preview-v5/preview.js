@@ -29,8 +29,8 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 hero.addEventListener('pointermove', event => {
   if (reducedMotion.matches || event.pointerType !== 'mouse') return;
   const bounds = hero.getBoundingClientRect();
-  hero.style.setProperty('--glow-x', `${((event.clientX - bounds.left) / bounds.width - .5) * 16}px`);
-  hero.style.setProperty('--glow-y', `${((event.clientY - bounds.top) / bounds.height - .5) * 8}px`);
+  hero.style.setProperty('--glow-x', `${((event.clientX - bounds.left) / bounds.width - .5) * 80}px`);
+  hero.style.setProperty('--glow-y', `${((event.clientY - bounds.top) / bounds.height - .5) * 32}px`);
 });
 hero.addEventListener('pointerleave', () => {
   hero.style.setProperty('--glow-x', '0px');
