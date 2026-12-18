@@ -1,0 +1,22 @@
+name: Publish v5 preview
+on:
+  push:
+    branches: [v5]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: v5-preview
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: preview-v5
+          target-folder: pr-preview/v5
+          clean: true
+          force: false
