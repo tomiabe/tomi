@@ -17,6 +17,7 @@
   }
   buttons.forEach((button,index) => button.addEventListener('click', () => { opener=button; show(index); dialog.showModal(); dialog.querySelector('[data-close]').focus(); }));
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog || event.target.classList.contains('photo-viewer-stage')) dialog.close(); });
   dialog.querySelector('[data-prev]').addEventListener('click', () => show(selected-1));
   dialog.querySelector('[data-next]').addEventListener('click', () => show(selected+1));
   dialog.addEventListener('keydown', e => { if(e.key==='ArrowLeft'){ e.preventDefault(); show(selected-1); } if(e.key==='ArrowRight'){ e.preventDefault(); show(selected+1); } });
