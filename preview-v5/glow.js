@@ -1,5 +1,6 @@
 (() => {
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.hero, .interfere-hero');
+  if (!hero) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = document.createElement('canvas');
   canvas.className = 'glow-canvas';
