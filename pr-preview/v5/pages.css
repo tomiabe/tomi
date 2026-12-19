@@ -18,6 +18,4 @@
 @media(min-width:701px) and (max-width:900px){main .grid-split[style*="340px"]{grid-template-columns:minmax(0,1fr) 260px !important}}
 @media(max-width:700px){main .interfere-hero .grid-split[style*="340px"]{grid-template-columns:minmax(0,1fr) !important}}
 
-@media(min-width:701px) and (max-width:900px){.interfere-hero [style*="aspect-ratio:4 / 5"]{width:min(100%, 240px) !important}}
-@media(max-width:700px){.interfere-hero [style*="aspect-ratio:4 / 5"]{width:min(100%, 190px) !important}}
 @media(prefers-reduced-motion:no-preference){.photo-viewer[open] .photo-viewer-image{animation:photo-appear .28s ease both}@keyframes photo-appear{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}}
