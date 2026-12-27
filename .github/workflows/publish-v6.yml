@@ -1,0 +1,41 @@
+name: Publish v6 archive preview
+
+on:
+  push:
+    branches: [v6]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check preview indexing rules
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          pages = list(Path('archive/v6').rglob('*.html'))
+          if not pages:
+              raise SystemExit('v6 has no HTML pages')
+          for page in pages:
+              html = page.read_text()
+              if 'name="robots"' not in html or 'noindex' not in html:
+                  raise SystemExit(f'Missing noindex: {page}')
+          if '/archive/' in Path('sitemap.xml').read_text():
+              raise SystemExit('Archive URLs must not appear in the sitemap')
+          PY
+      - name: Publish preview
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: archive/v6
+          target-folder: archive/v6
+          clean: true
+          force: false

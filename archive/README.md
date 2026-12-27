@@ -9,6 +9,7 @@ Static snapshots of site versions, numbered newest first. Published snapshots li
 | [V3](v3/) | Production design restored from commit `10d71e94` |
 | [V4](v4/) | `archive/old` from the former `v2` branch at `d5b28ec2`, with additional images retained from the equivalent V5 preview. The equivalent source is preserved in `main` history at `d671cd51`. |
 | [V5](v5/) | The former `/pr-preview/v5/` site, copied from the `v5` branch and updated to work at its archive path. |
+| [V6](v6/) | The new responsive internet home based on the v4 layout and the approved Doop frames. Preview source is on the `v6` branch. |
 
 Snapshot copies have path adjustments for their subdirectories. The React snapshots are static builds and do not include the old editing backend or environment files. Directories for their known client-side routes contain the same entry page so refreshes work on GitHub Pages.
 
