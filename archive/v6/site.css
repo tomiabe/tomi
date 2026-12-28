@@ -34,4 +34,14 @@ html[data-doop-theme="dark"] .social img,html[data-doop-theme="dark"] .contact-g
 .updates-list .update-card{min-height:165px}
 @media(max-width:900px){.updates-page{min-height:0;padding-top:48px}}
 @media(max-width:560px){.updates-list{grid-template-columns:1fr}.updates-page h1{margin-top:38px}}
+:root{--v4-card-fill:rgba(0,0,0,.05);--v4-card-hover:rgba(0,0,0,.08)}
+:root[data-doop-theme="dark"]{--v4-card-fill:rgba(187,187,187,.06);--v4-card-hover:rgba(187,187,187,.10)}
+.v4-card,.share-panel,.share-cta,.update-card,.contact-grid>a{background:var(--v4-card-fill)}
+.update-card:hover,.contact-grid>a:hover{background:var(--v4-card-hover)}
+@media(min-width:901px){.sidebar{position:fixed;top:0;left:0;height:100vh;overflow-y:auto;scrollbar-width:none}.sidebar::-webkit-scrollbar{display:none}.rail{position:static}}
+.sidebar-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:22px}
+.sidebar-status p{white-space:nowrap}
+.theme-control{flex:none}
+.theme-button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;padding:0;background:transparent;cursor:pointer}
+@media(max-width:900px){.sidebar-status{display:block}.theme-control{position:absolute;top:10px;right:104px;display:flex;align-items:center;justify-content:center;width:40px;height:40px}.theme-button{width:40px;height:40px}}
 
