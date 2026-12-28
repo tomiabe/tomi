@@ -1,12 +1,10 @@
 # tomiabe.com
-# Only the published pages at the site root are meant for search engines.
-# Every page under /archive/ is a design preview and carries
-# <meta name="robots" content="noindex, nofollow, noarchive">. Those previews stay
-# crawlable on purpose: a crawler blocked from a path cannot read the noindex tag
-# inside it, so the URL can linger in results as a title with no description.
-# Keeping /archive/ open, leaving it out of sitemap.xml, and noindexing every page is
-# what removes it. The deploy workflow fails the build if any archived page loses its
-# noindex tag or any /archive/ URL appears in the sitemap.
+# The published site is the home page, /updates/ with its entries, and /logo/.
+# Earlier design versions live in git branches and are not served from this domain,
+# so every other address returns the 404 page, which carries
+# <meta name="robots" content="noindex, follow">.
+# The deploy workflow fails the build if a published file points at a retired route,
+# and /archive/ is kept out of sitemap.xml.
 
 User-agent: *
 Allow: /

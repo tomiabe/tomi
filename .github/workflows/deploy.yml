@@ -17,44 +17,51 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check archive indexing rules
+      - name: Check production scope
         run: |
           python3 - <<'PY'
-          from pathlib import Path
-          root = Path('archive')
-          # Only these previews reach tomiabe.com. v1-v5 ship with this job, v6 ships with
-          # publish-v6.yml. Any other folder under archive/ stays in the repo and is never served.
-          published = ('v1', 'v2', 'v3', 'v4', 'v5', 'v6')
-          checked = 0
-          for version in published:
-              pages = list((root / version).rglob('*.html'))
-              for page in pages:
-                  html = page.read_text()
-                  if 'name="robots"' not in html or 'noindex' not in html:
-                      raise SystemExit(f'Missing noindex: {page}')
-              checked += len(pages)
-          if not checked:
-              raise SystemExit('No archived previews found to check')
-          print(f'Checked noindex on {checked} archived pages')
-          if '/archive/' in Path('sitemap.xml').read_text():
-              raise SystemExit('Archive URLs must not appear in the sitemap')
+          import pathlib, re
+          retired = ('/archive/', '/pr-preview/', '/journal/', '/me/', '/career/', '/work/', '/studio/', '/photos/')
+          pages = [pathlib.Path('index.html'), pathlib.Path('404.html'), pathlib.Path('llms.txt'),
+                   pathlib.Path('rss.xml'), pathlib.Path('sitemap.xml')]
+          pages += list(pathlib.Path('updates').rglob('*.html')) + list(pathlib.Path('logo').rglob('*.html'))
+          broken = []
+          for page in pages:
+              text = page.read_text()
+              if page.name == 'sitemap.xml' and '/archive/' in text:
+                  raise SystemExit('Archive URLs must not appear in the sitemap')
+              refs = re.findall(r'(?:href|src)="(/[^"?#\s]*)', text)
+              refs += [(m.group(1) or '/').rstrip('.,;:') for m in
+                       re.finditer(r'https://tomiabe\.com(/[^\s"\'<>?#)]*)?', text)]
+              for ref in refs:
+                  if ref.startswith(retired):
+                      broken.append(f'{page} points at a retired route: {ref}')
+                      continue
+                  if ref.endswith('/'):
+                      target = pathlib.Path('.' + ref + 'index.html')
+                  elif '.' in pathlib.Path(ref).name:
+                      target = pathlib.Path('.' + ref)
+                  else:
+                      target = pathlib.Path('.' + ref + '/index.html')
+                  if not target.exists():
+                      broken.append(f'{page} points at a missing file: {ref}')
+          if broken:
+              raise SystemExit('\n'.join(sorted(set(broken))))
+          print(f'Checked {len(pages)} published files, every site link resolves')
           PY
       - name: Prepare static site
         run: |
-          mkdir -p _site _site/archive _site/.well-known
-          cp index.html CNAME robots.txt sitemap.xml favicon.png apple-touch-icon.png _site/
-          cp llms.txt rss.xml 404.html _site/
+          mkdir -p _site/.well-known
+          cp index.html 404.html CNAME robots.txt sitemap.xml rss.xml llms.txt _site/
+          cp favicon.png apple-touch-icon.png _site/
           cp site.css site.js mark.js logo-mark.js logo-activity.js _site/
           cp vendor-lenis.css vendor-lenis.mjs vendor-lenis-LICENSE _site/
           cp .well-known/security.txt _site/.well-known/
-          cp -R assets content css js me career work studio journal photos logo updates icons images fonts _site/
-          cp -R archive/v1 archive/v2 archive/v3 archive/v4 archive/v5 _site/archive/
+          cp -R assets updates logo icons images fonts _site/
+          touch _site/.nojekyll
       - name: Publish production site
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
           folder: _site
-          clean-exclude: |
-            pr-preview/
-            archive/v6/
           force: false

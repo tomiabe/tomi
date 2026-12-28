@@ -17,17 +17,14 @@ const serve = sirv(root, {
 function notFound(res) {
   res.statusCode = 404;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.end(
-    '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>404 — Tomi Abe</title></head>' +
-      '<body><p>Page not found. <a href="/">Back home</a>.</p></body></html>'
-  );
+  res.end(fs.readFileSync(path.join(root, '404.html')));
 }
 
 http
   .createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, `http://${req.headers.host}`).pathname);
 
-    // Clean URLs: /me → redirect to /me/ so the directory index resolves
+    // Clean URLs: /logo → redirect to /logo/ so the directory index resolves
     if (!path.extname(pathname) && !pathname.endsWith('/')) {
       const asDir = path.join(root, pathname);
       if (fs.existsSync(asDir) && fs.statSync(asDir).isDirectory()) {

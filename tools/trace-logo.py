@@ -3,7 +3,7 @@
 
 The PNG is the source of truth for the mark. We read its alpha channel, trace
 the outline and the counter (the triangular cut-out), simplify each contour and
-emit them as two SVG paths in js/logo-mark.js. The page draws them with
+emit them as two SVG paths in logo-mark.js. The page draws them with
 fill-rule="evenodd", then resamples and deforms them in the browser.
 
 Requires: pillow, numpy, scikit-image
@@ -19,8 +19,7 @@ from skimage import measure
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "assets" / "logo-dark.png"
-OUTPUT = ROOT / "js" / "logo-mark.js"
-PREVIEW_OUTPUT = ROOT / "archive" / "v6" / "logo-mark.js"
+OUTPUT = ROOT / "logo-mark.js"
 
 PAD = 6
 TOLERANCE = 0.5
@@ -59,9 +58,6 @@ def main():
     )
     OUTPUT.write_text(contents, encoding="utf-8")
     print(f"Wrote {OUTPUT.relative_to(ROOT)} ({len(paths)} subpaths)")
-    if PREVIEW_OUTPUT.parent.is_dir():
-        PREVIEW_OUTPUT.write_text(contents, encoding="utf-8")
-        print(f"Wrote {PREVIEW_OUTPUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
