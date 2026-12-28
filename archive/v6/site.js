@@ -189,3 +189,46 @@ if (canvas && context) {
   });
   resize();
 }
+
+// Shared page motion. Pages that include site.js get the same scrolling and
+// back-to-top control without adding page-specific markup.
+document.querySelectorAll(".sidebar, .photo-viewer").forEach(element => {
+  element.setAttribute("data-lenis-prevent", "");
+});
+
+const backToTop = document.createElement("button");
+backToTop.type = "button";
+backToTop.className = "back-to-top";
+backToTop.setAttribute("aria-label", "Back to top");
+backToTop.setAttribute("aria-hidden", "true");
+backToTop.tabIndex = -1;
+backToTop.innerHTML = '<img src="/archive/v6/icons/chevron-up.svg" alt="" width="20" height="20">';
+document.body.append(backToTop);
+
+function updateBackToTop() {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const threshold = Math.min(600, Math.max(240, scrollable * 0.45));
+  const visible = scrollable > 0 && window.scrollY > threshold;
+  root.classList.toggle("has-scrolled", window.scrollY > 32);
+  backToTop.classList.toggle("is-visible", visible);
+  backToTop.setAttribute("aria-hidden", String(!visible));
+  backToTop.tabIndex = visible ? 0 : -1;
+}
+window.addEventListener("scroll", updateBackToTop, { passive: true });
+updateBackToTop();
+
+backToTop.addEventListener("click", () => {
+  if (window.tomiLenis) window.tomiLenis.scrollTo(0);
+  else window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+});
+
+import("/archive/v6/vendor-lenis.mjs").then(({ default: Lenis }) => {
+  window.tomiLenis = new Lenis({
+    autoRaf: true,
+    anchors: true,
+    lerp: 0.09,
+    respectReducedMotion: true
+  });
+}).catch(() => {
+  // Native scrolling remains available if the optional motion library fails.
+});
