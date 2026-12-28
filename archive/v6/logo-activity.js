@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var CACHE_KEY = "tomi-logo-activity-v4";
+  var CACHE_KEY = "tomi-logo-activity-v5";
   var CACHE_TTL = 15 * 60 * 1000;
   var POLL_INTERVAL = 2 * 60 * 1000;
 
@@ -16,18 +16,6 @@
     started: false
   };
 
-  function clamp(value, min, max) {
-    return Math.min(max, Math.max(min, value));
-  }
-
-  function hashString(value) {
-    var hash = 0;
-    for (var index = 0; index < value.length; index += 1) {
-      hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
-    }
-    return hash;
-  }
-
   function summarize(events, now) {
     var weekStart = now - 7 * 24 * 60 * 60 * 1000;
     var pushes = events.filter(function (event) {
@@ -40,28 +28,13 @@
       return event.repo && event.repo.name;
     }).filter(Boolean);
 
-    var marks = events.slice(0, 8).map(function (event) {
-      var repo = (event.repo && event.repo.name) || "";
-      var hash = hashString(repo + event.type + (event.id || ""));
-      var ageDays = clamp((now - Date.parse(event.created_at)) / 86400000, 0, 60);
-      var push = event.type === "PushEvent";
-      var count = push ? ((event.payload && event.payload.commits && event.payload.commits.length) || 0) : 0;
-      var base = push ? 0.18 + Math.min(count, 12) / 12 * 0.5 : 0.16;
-      return {
-        t: (hash % 1000) / 1000,
-        strength: clamp(base * Math.exp(-ageDays / 21), 0.03, 0.7),
-        dir: push ? 1 : -1
-      };
-    });
-
     return {
       time: now,
       id: events[0] && events[0].id,
       latest: events[0] && events[0].created_at,
       events: events.length,
       commits: commits,
-      repos: new Set(repos).size,
-      marks: marks
+      repos: new Set(repos).size
     };
   }
 
