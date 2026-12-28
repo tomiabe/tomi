@@ -21,21 +21,30 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          for version in ('v1', 'v2', 'v3', 'v4', 'v5'):
-              pages = list((Path('archive') / version).rglob('*.html'))
-              if not pages:
-                  raise SystemExit(f'{version} has no HTML pages')
+          root = Path('archive')
+          # Only these previews reach tomiabe.com. v1-v5 ship with this job, v6 ships with
+          # publish-v6.yml. Any other folder under archive/ stays in the repo and is never served.
+          published = ('v1', 'v2', 'v3', 'v4', 'v5', 'v6')
+          checked = 0
+          for version in published:
+              pages = list((root / version).rglob('*.html'))
               for page in pages:
                   html = page.read_text()
                   if 'name="robots"' not in html or 'noindex' not in html:
                       raise SystemExit(f'Missing noindex: {page}')
+              checked += len(pages)
+          if not checked:
+              raise SystemExit('No archived previews found to check')
+          print(f'Checked noindex on {checked} archived pages')
           if '/archive/' in Path('sitemap.xml').read_text():
               raise SystemExit('Archive URLs must not appear in the sitemap')
           PY
       - name: Prepare static site
         run: |
-          mkdir -p _site _site/archive
+          mkdir -p _site _site/archive _site/.well-known
           cp index.html CNAME robots.txt sitemap.xml favicon.png apple-touch-icon.png _site/
+          cp llms.txt rss.xml 404.html _site/
+          cp .well-known/security.txt _site/.well-known/
           cp -R assets content css js me career work studio journal photos logo _site/
           cp -R archive/v1 archive/v2 archive/v3 archive/v4 archive/v5 _site/archive/
       - name: Publish production site
