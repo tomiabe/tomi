@@ -221,16 +221,25 @@ backToTop.tabIndex = -1;
 backToTop.innerHTML = '<img src="/archive/v6/icons/chevron-up.svg" alt="" width="20" height="20">';
 document.body.append(backToTop);
 
+const pageFooter = document.querySelector(".responsive-footer");
+const footerGap = 24;
+
 function updateBackToTop() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const threshold = Math.min(600, Math.max(240, scrollable * 0.45));
   const visible = scrollable > 0 && window.scrollY > threshold;
-  root.classList.toggle("has-scrolled", window.scrollY > 32);
   backToTop.classList.toggle("is-visible", visible);
   backToTop.setAttribute("aria-hidden", String(!visible));
   backToTop.tabIndex = visible ? 0 : -1;
+  let bottom = 24;
+  if (pageFooter && pageFooter.offsetWidth) {
+    const lift = window.innerHeight - pageFooter.getBoundingClientRect().top + footerGap;
+    if (lift > bottom) bottom = Math.min(lift, window.innerHeight - 96);
+  }
+  backToTop.style.bottom = `${bottom}px`;
 }
 window.addEventListener("scroll", updateBackToTop, { passive: true });
+window.addEventListener("resize", updateBackToTop);
 updateBackToTop();
 
 backToTop.addEventListener("click", () => {
