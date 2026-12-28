@@ -7,6 +7,7 @@ He is Jesutomi Abayomi Abe, known as Tomi. He was born and raised in Lagos, Nige
 ## Site
 
 - [Home](https://tomiabe.com/): The main page, with recent work, writing and shared items.
+- [Updates](https://tomiabe.com/updates/): A chronological index of what he has made, written and shared.
 - [Me](https://tomiabe.com/me/): Who he is, in his own words, including background and beliefs.
 - [Career](https://tomiabe.com/career/): Study, roles and the path so far.
 - [Work](https://tomiabe.com/work/): Selected case studies, including Susinsight and FFCC.
