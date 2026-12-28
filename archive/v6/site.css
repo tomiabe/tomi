@@ -174,8 +174,8 @@ article h1{margin-bottom:38px}
 .bio-details{margin-top:22px;max-width:680px;interpolate-size:allow-keywords}
 .bio-summary{display:block;cursor:pointer;list-style:none;border:0;border-radius:0;padding:0;background:transparent;font-size:14px;font-weight:600}
 .bio-summary::-webkit-details-marker{display:none}
-.bio-preview{display:block;position:relative;max-height:86px;overflow:hidden;margin-bottom:14px;color:var(--muted-foreground);font-size:16px;font-weight:400;line-height:1.6}
-.bio-preview strong{display:block;margin-bottom:5px;color:var(--foreground);font-size:18px;font-weight:600}
+.bio-preview{display:block;position:relative;max-height:104px;overflow:hidden;margin-bottom:14px;color:var(--muted-foreground);font-size:17px;font-weight:400;line-height:1.78}
+.bio-preview strong{display:block;margin-bottom:4px;color:var(--foreground);font-size:21px;letter-spacing:-.02em;font-weight:600}
 .bio-preview:after{content:"";position:absolute;inset:auto 0 0;height:52px;background:linear-gradient(transparent,var(--background));pointer-events:none}
 .bio-summary-button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--color-border-strong);border-radius:30px;padding:9px 18px;background:var(--background);color:var(--foreground)}
 .bio-summary-button img{display:block}
@@ -193,10 +193,16 @@ html[data-doop-theme="dark"]{--link-hover:#6bbcff}
 .bodycopy a.share-button:is(:hover,:active,:focus-visible),a.share-button:is(:hover,:active,:focus-visible){text-decoration:none}
 .contact-grid img.brand-substack{filter:grayscale(1) brightness(0)}
 html[data-doop-theme="dark"] .contact-grid img.brand-substack{filter:grayscale(1) brightness(0) invert(1)}
-.collapse-bio{display:inline-flex;align-items:center;gap:6px;transition:background-color .15s ease}
+.collapse-bio{display:inline-flex;align-items:center;gap:6px;line-height:1.65;transition:background-color .15s ease}
 .collapse-bio:hover{background:var(--v4-card-fill)}
 .bio-summary:focus-visible .bio-summary-button,.collapse-bio:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:30px}
-.bio-summary-button{transition:background-color .15s ease}
+.bio-summary-button{transition:background-color .15s ease;line-height:1.65}
+.card-head{display:block}
+@media(min-width:701px){
+  .card-head{display:flex;align-items:baseline;gap:16px;margin-bottom:15px}
+  .card-head h3{margin-bottom:0}
+  .card-head .sub{margin-left:auto;margin-bottom:0;text-align:right}
+}
 .collapse-bio img{display:block;width:16px;height:16px}
 html[data-doop-theme="dark"] .collapse-bio img{filter:invert(1)}
 @media(min-width:901px){
@@ -207,13 +213,15 @@ html[data-doop-theme="dark"] .collapse-bio img{filter:invert(1)}
   .mobile-menu{position:fixed;top:42px;right:32px;z-index:30}
   .theme-control{position:fixed;top:42px;right:136px;z-index:29;width:40px;height:40px;display:grid;place-items:center}
   .mobile-menu summary{background:color-mix(in srgb,var(--background) 88%,transparent);backdrop-filter:blur(12px)}
+  .theme-button{border:1px solid var(--color-border-strong);border-radius:50%;background:color-mix(in srgb,var(--background) 88%,transparent);backdrop-filter:blur(12px)}
   .profile-bio{max-width:none;white-space:nowrap;font-size:13px}
+  .bio-preview{font-size:16px;line-height:1.72}
 }
 @media(max-width:560px){
   .mobile-menu,.theme-control{top:38px}
   .mobile-menu{right:24px}
   .theme-control{right:128px}
-  .profile-bio{font-size:clamp(9px,2.8vw,12px);letter-spacing:-.15px}
+  .profile-bio{font-size:13px}
 }
 
 
@@ -226,7 +234,3 @@ html.lenis{scroll-behavior:auto}
 .back-to-top img{display:block;width:20px;height:20px}
 html[data-doop-theme="dark"] .back-to-top img{filter:invert(1)}
 @media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
-
-@media(max-width:900px){
-  html.has-scrolled body::before{content:"";position:fixed;inset:0 0 auto;height:96px;z-index:20;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--background) 94%,transparent) 0%,color-mix(in srgb,var(--background) 90%,transparent) 66%,transparent 100%);backdrop-filter:blur(6px)}
-}
