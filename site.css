@@ -44,7 +44,7 @@ html[data-doop-theme="dark"] .contact-grid img.brand-substack{filter:none}
 .sidebar-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:22px}
 .sidebar-status p{white-space:nowrap}
 .theme-control{flex:none}
-.theme-button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;padding:0;background:transparent;cursor:pointer}
+.theme-button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--color-border-strong);border-radius:50%;background:color-mix(in srgb,var(--background) 88%,transparent);backdrop-filter:blur(12px);cursor:pointer}
 @media(max-width:900px){.sidebar-status{display:block}.theme-control{position:absolute;top:10px;right:104px;display:flex;align-items:center;justify-content:center;width:40px;height:40px}.theme-button{width:40px;height:40px}}
 .portrait-link{display:block;width:128px;height:128px;margin-bottom:22px;border-radius:50%;overflow:hidden;transition:transform .5s ease}
 .portrait-link img{display:block;width:100%;height:100%;object-fit:cover}
@@ -213,7 +213,6 @@ html[data-doop-theme="dark"] .collapse-bio img{filter:invert(1)}
   .mobile-menu{position:fixed;top:42px;right:32px;z-index:30}
   .theme-control{position:fixed;top:42px;right:136px;z-index:29;width:40px;height:40px;display:grid;place-items:center}
   .mobile-menu summary{background:color-mix(in srgb,var(--background) 88%,transparent);backdrop-filter:blur(12px)}
-  .theme-button{border:1px solid var(--color-border-strong);border-radius:50%;background:color-mix(in srgb,var(--background) 88%,transparent);backdrop-filter:blur(12px)}
   .profile-bio{max-width:none;white-space:nowrap;font-size:13px}
   .bio-preview{font-size:16px;line-height:1.72}
 }
