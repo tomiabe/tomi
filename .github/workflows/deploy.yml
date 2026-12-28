@@ -44,8 +44,10 @@ jobs:
           mkdir -p _site _site/archive _site/.well-known
           cp index.html CNAME robots.txt sitemap.xml favicon.png apple-touch-icon.png _site/
           cp llms.txt rss.xml 404.html _site/
+          cp site.css site.js mark.js logo-mark.js logo-activity.js _site/
+          cp vendor-lenis.css vendor-lenis.mjs vendor-lenis-LICENSE _site/
           cp .well-known/security.txt _site/.well-known/
-          cp -R assets content css js me career work studio journal photos logo _site/
+          cp -R assets content css js me career work studio journal photos logo updates icons images fonts _site/
           cp -R archive/v1 archive/v2 archive/v3 archive/v4 archive/v5 _site/archive/
       - name: Publish production site
         uses: JamesIves/github-pages-deploy-action@v4
