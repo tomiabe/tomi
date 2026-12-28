@@ -1,35 +1,35 @@
 # Tomi Abe
 
-> The internet home of Tomi Abe, a creative technologist in Sydney, Australia. This site holds his life, ideas and work: who he is, what he builds, what he is learning, where he shares, and the photographs he keeps. Human, believer, African, husband, builder, strategist.
+> The internet home of Tomi Abe, a creative technologist in Sydney, Australia. One page holds who he is, what he builds, what he is learning, where he shares and the photographs he keeps. A second section holds his writing. Human, believer, African, husband, builder, strategist.
 
 He is Jesutomi Abayomi Abe, known as Tomi. He was born and raised in Lagos, Nigeria, in a Yoruba family with roots in Osun State, and now lives in Sydney with his wife, Torotayo. He studied Computer Science at Covenant University in Nigeria and Creative Technology at the University of the West of England in Bristol. He works across product design, front-end engineering, and the change management side of technology adoption.
 
 ## Site
 
-- [Home](https://tomiabe.com/): The main page, with recent work, writing and shared items.
-- [Updates](https://tomiabe.com/updates/): A chronological index of what he has made, written and shared.
-- [Me](https://tomiabe.com/me/): Who he is, in his own words, including background and beliefs.
-- [Career](https://tomiabe.com/career/): Study, roles and the path so far.
-- [Work](https://tomiabe.com/work/): Selected case studies, including Susinsight and FFCC.
-- [All work](https://tomiabe.com/work/all/): The complete list of projects.
-- [Studio](https://tomiabe.com/studio/): Experiments, generative work and side builds.
-- [Journal](https://tomiabe.com/journal/): Notes and essays on technology, culture and sustainability.
-- [All journal entries](https://tomiabe.com/journal/all/): The full archive back to 2018.
-- [Photos](https://tomiabe.com/photos/): Photographs from travel and everyday life.
+- [Home](https://tomiabe.com/): The main page, with sections for who he is, what he builds, what he is learning, where he shares, what he sees and how to reach him.
+- [Updates](https://tomiabe.com/updates/): A chronological index of what he has made, written and shared, oldest entry 2018.
 - [Living logo](https://tomiabe.com/logo/): An explanation of the site mark, which is redrawn from public GitHub activity.
 - [Connect](https://tomiabe.com/#connect): Email, LinkedIn, GitHub, X, Instagram, Substack, Medium and VSCO.
 
-## Recent writing
+## Writing on this site
 
-- [Tracing my logo](https://tomiabe.com/journal/tracing-my-logo/): The story behind a mark he has used for over ten years, and how it became a vector that responds to public activity. Published 2026-11-23.
-- [A place to begin](https://tomiabe.com/journal/a-place-to-begin/): On making a personal website that has room for more than work. Published 2026-10-10.
-- [Building NairaWatch](https://tomiabe.com/journal/building-nairawatch/): A simple FX dashboard placing Nigeria's street and official Naira rates side by side. Published 2026-02-27.
-- [Part 2: Three Years Later](https://tomiabe.com/journal/part-2-three-years-later/): The conclusion of a story started in 2022, about distance, proposals and marriage. Published 2025-11-11.
-- [What will it take to see more women in public leadership across Africa?](https://tomiabe.com/journal/women-in-public-leadership/): On representation and the choices that help more women enter public life. Published 2025-05-13.
+- [Tracing my logo](https://tomiabe.com/updates/tracing-my-logo/): The story behind a mark he has used for over ten years, and how it became a vector that responds to public activity. Published 2026-11-23.
+- [A place to begin](https://tomiabe.com/updates/a-place-to-begin/): On making a personal website that has room for more than work. Published 2026-10-10.
+- [Building NairaWatch](https://tomiabe.com/updates/building-nairawatch/): A simple FX dashboard placing Nigeria's street and official Naira rates side by side. Published 2026-02-27.
+- [24.12.20](https://tomiabe.com/updates/24-12-20/): The day before Christmas that turned into a marriage story. Published 2022-04-24.
+- [Ati lo ati de](https://tomiabe.com/updates/ati-lo-ati-de/): Coming back to writing after a long break. Published 2020-01-19.
+- [Bristol Interiors](https://tomiabe.com/updates/bristol-interiors/): What he noticed about the look of spaces in Bristol. Published 2019-07-10.
+- [Hacking for artists](https://tomiabe.com/updates/hacking-for-artists/): A website that reframed what making with technology could be. Published 2019-05-30.
+- [How did I get here?](https://tomiabe.com/updates/how-did-i-get-here/): From a child drawing cartoons to creative technology work. Published 2018-06-04.
+
+## Writing elsewhere
+
+- [Part 2: Three Years Later](https://tomiabe.medium.com/part-2-three-years-later-b4859108b53a): The conclusion of the story started in 2022, about distance, proposals and marriage. Published 2025-11-11.
+- [What will it take to see more women in public leadership across Africa?](https://tomiabe.medium.com/what-will-it-take-to-see-more-women-in-public-leadership-across-africa-2298050f3d00): On representation and the choices that help more women enter public life. Published 2025-05-13.
 
 ## Elsewhere
 
-- [GitHub](https://github.com/tomiabe): Public code, including the repositories behind this site.
+- [GitHub](https://github.com/tomiabe): Public code, including the repository behind this site.
 - [LinkedIn](https://linkedin.com/in/tomiabe): Work history and professional updates.
 - [Medium](https://tomiabe.medium.com): Longer essays.
 - [Susinsight](https://susinsight.substack.com): Sustainability journalism about Africa, which he rebuilt and writes for.
@@ -42,5 +42,5 @@ He is Jesutomi Abayomi Abe, known as Tomi. He was born and raised in Lagos, Nige
 
 - Contact: hello@tomiabe.com. He answers directly.
 - Time zone: Australian Eastern time, Sydney.
-- The pages under /archive/ are design previews and are marked noindex. They are not the published site. Use the pages listed above.
-- An RSS feed of journal entries is at https://tomiabe.com/rss.xml.
+- The published site is the home page, /updates/, the eight entries listed above and /logo/. Earlier designs are kept in git branches only, so older /journal/, /me/, /career/, /work/, /studio/ and /photos/ addresses return a 404.
+- An RSS feed of the writing is at https://tomiabe.com/rss.xml.
