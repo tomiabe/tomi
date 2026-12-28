@@ -1,0 +1,45 @@
+# Tomi Abe
+
+> The internet home of Tomi Abe, a creative technologist in Sydney, Australia. This site holds his life, ideas and work: who he is, what he builds, what he is learning, where he shares, and the photographs he keeps. Human, believer, African, husband, builder, strategist.
+
+He is Jesutomi Abayomi Abe, known as Tomi. He was born and raised in Lagos, Nigeria, in a Yoruba family with roots in Osun State, and now lives in Sydney with his wife, Torotayo. He studied Computer Science at Covenant University in Nigeria and Creative Technology at the University of the West of England in Bristol. He works across product design, front-end engineering, and the change management side of technology adoption.
+
+## Site
+
+- [Home](https://tomiabe.com/): The main page, with recent work, writing and shared items.
+- [Me](https://tomiabe.com/me/): Who he is, in his own words, including background and beliefs.
+- [Career](https://tomiabe.com/career/): Study, roles and the path so far.
+- [Work](https://tomiabe.com/work/): Selected case studies, including Susinsight and FFCC.
+- [All work](https://tomiabe.com/work/all/): The complete list of projects.
+- [Studio](https://tomiabe.com/studio/): Experiments, generative work and side builds.
+- [Journal](https://tomiabe.com/journal/): Notes and essays on technology, culture and sustainability.
+- [All journal entries](https://tomiabe.com/journal/all/): The full archive back to 2018.
+- [Photos](https://tomiabe.com/photos/): Photographs from travel and everyday life.
+- [Living logo](https://tomiabe.com/logo/): An explanation of the site mark, which is redrawn from public GitHub activity.
+- [Connect](https://tomiabe.com/#connect): Email, LinkedIn, GitHub, X, Instagram, Substack, Medium and VSCO.
+
+## Recent writing
+
+- [Tracing my logo](https://tomiabe.com/journal/tracing-my-logo/): The story behind a mark he has used for over ten years, and how it became a vector that responds to public activity. Published 2026-11-23.
+- [A place to begin](https://tomiabe.com/journal/a-place-to-begin/): On making a personal website that has room for more than work. Published 2026-10-10.
+- [Building NairaWatch](https://tomiabe.com/journal/building-nairawatch/): A simple FX dashboard placing Nigeria's street and official Naira rates side by side. Published 2026-02-27.
+- [Part 2: Three Years Later](https://tomiabe.com/journal/part-2-three-years-later/): The conclusion of a story started in 2022, about distance, proposals and marriage. Published 2025-11-11.
+- [What will it take to see more women in public leadership across Africa?](https://tomiabe.com/journal/women-in-public-leadership/): On representation and the choices that help more women enter public life. Published 2025-05-13.
+
+## Elsewhere
+
+- [GitHub](https://github.com/tomiabe): Public code, including the repositories behind this site.
+- [LinkedIn](https://linkedin.com/in/tomiabe): Work history and professional updates.
+- [Medium](https://tomiabe.medium.com): Longer essays.
+- [Susinsight](https://susinsight.substack.com): Sustainability journalism about Africa, which he rebuilt and writes for.
+- [X](https://x.com/mrtomiabe): Short public notes.
+- [Instagram](https://instagram.com/mrtomiabe): Photographs.
+- [VSCO](https://vsco.co/mrtomiabe): Photographs and moments.
+- [Torotayo](https://torotayo.com): His wife's site, linked from here.
+
+## Notes
+
+- Contact: hello@tomiabe.com. He answers directly.
+- Time zone: Australian Eastern time, Sydney.
+- The pages under /archive/ are design previews and are marked noindex. They are not the published site. Use the pages listed above.
+- An RSS feed of journal entries is at https://tomiabe.com/rss.xml.

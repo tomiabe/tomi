@@ -1,4 +1,36 @@
+# tomiabe.com
+# Only the published pages at the site root are meant for search engines.
+# Every page under /archive/ is a design preview and carries
+# <meta name="robots" content="noindex, nofollow, noarchive">. Those previews stay
+# crawlable on purpose: a crawler blocked from a path cannot read the noindex tag
+# inside it, so the URL can linger in results as a title with no description.
+# Keeping /archive/ open, leaving it out of sitemap.xml, and noindexing every page is
+# what removes it. The deploy workflow fails the build if any archived page loses its
+# noindex tag or any /archive/ URL appears in the sitemap.
+
 User-agent: *
+Allow: /
+
+# Answer engines and assistants may read the published pages.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://tomiabe.com/sitemap.xml
