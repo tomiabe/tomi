@@ -7,6 +7,7 @@ function setTheme(theme, save = false) {
   root.dataset.doopTheme = theme;
   if (themeButton) themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
   if (themeIcon) themeIcon.src = `/archive/v6/icons/${theme === "dark" ? "moon" : "sun"}.svg`;
+  window.dispatchEvent(new Event("tomi-theme-change"));
   if (save) {
     try { localStorage.setItem("tomi-theme", theme); } catch {}
   }
@@ -97,7 +98,8 @@ viewer?.addEventListener("keydown", event => {
   if (event.key === "ArrowRight") { event.preventDefault(); showPhoto(photoIndex + 1); }
 });
 
-// The v4 background: sparse particles drift gently and part around the pointer.
+// Ported from the background in archive/v4: the same density, colour, size,
+// velocity, wrapping and 200px cursor repulsion in each theme.
 const canvas = document.querySelector(".page-effects");
 const context = canvas?.getContext("2d");
 if (canvas && context) {
@@ -108,55 +110,75 @@ if (canvas && context) {
   let frame = 0;
   const pointer = { x: -1000, y: -1000 };
 
+  class Particle {
+    constructor(dark) {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      if (dark) {
+        this.vx = -(Math.random() * .2 + .05);
+        this.vy = (Math.random() - .5) * .02;
+        this.size = Math.random() * 1.2 + .3;
+        this.alpha = Math.random() * .5 + .1;
+        this.rgb = "255, 255, 255";
+      } else {
+        this.vx = (Math.random() - .5) * .2;
+        this.vy = -(Math.random() * .4 + .1);
+        this.size = Math.random() * 3 + 1;
+        this.alpha = Math.random() * .15 + .05;
+        this.rgb = Math.random() < .6 ? "255, 170, 80" : "100, 160, 255";
+      }
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < -10) this.x = width + 10;
+      if (this.x > width + 10) this.x = -10;
+      if (this.y < -10) this.y = height + 10;
+      if (this.y > height + 10) this.y = -10;
+      const dx = pointer.x - this.x;
+      const dy = pointer.y - this.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance < 200) {
+        const force = (200 - distance) / 200 * 2;
+        const angle = Math.atan2(dy, dx);
+        this.x -= Math.cos(angle) * force;
+        this.y -= Math.sin(angle) * force;
+      }
+    }
+    draw() {
+      context.beginPath();
+      context.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      context.fillStyle = `rgba(${this.rgb}, ${this.alpha})`;
+      context.fill();
+    }
+  }
+
   function resize() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    cancelAnimationFrame(frame);
+    const ratio = window.devicePixelRatio || 1;
     width = window.innerWidth;
     height = window.innerHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    particles = Array.from({ length: Math.min(190, Math.floor(width * height / 12000)) }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      size: Math.random() * 1.7 + .4,
-      speed: Math.random() * .23 + .08,
-      drift: (Math.random() - .5) * .1,
-      opacity: Math.random() * .16 + .04,
-      cool: Math.random() < .55
-    }));
+    const dark = root.dataset.doopTheme === "dark";
+    const count = Math.floor(width * height / (dark ? 15000 : 12000));
+    particles = Array.from({ length: count }, () => new Particle(dark));
     draw();
   }
   function draw() {
     context.clearRect(0, 0, width, height);
-    const dark = root.dataset.doopTheme === "dark";
     for (const dot of particles) {
-      if (!reducedMotion.matches) {
-        dot.y -= dot.speed;
-        dot.x += dot.drift;
-        if (dot.y < -8) dot.y = height + 8;
-        if (dot.x < -8) dot.x = width + 8;
-        if (dot.x > width + 8) dot.x = -8;
-        const dx = pointer.x - dot.x;
-        const dy = pointer.y - dot.y;
-        const distance = Math.hypot(dx, dy);
-        if (distance < 150 && distance > 0) {
-          const push = (150 - distance) / 150 * 1.2;
-          dot.x -= dx / distance * push;
-          dot.y -= dy / distance * push;
-        }
-      }
-      context.beginPath();
-      context.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2);
-      context.fillStyle = dark
-        ? `rgba(255,255,255,${dot.opacity * 2.2})`
-        : dot.cool ? `rgba(100,160,255,${dot.opacity})` : `rgba(255,170,80,${dot.opacity})`;
-      context.fill();
+      if (!reducedMotion.matches) dot.update();
+      dot.draw();
     }
     if (!reducedMotion.matches && !document.hidden) frame = requestAnimationFrame(draw);
   }
   window.addEventListener("resize", resize);
-  window.addEventListener("pointermove", event => { pointer.x = event.clientX; pointer.y = event.clientY; }, { passive: true });
-  window.addEventListener("pointerleave", () => { pointer.x = -1000; pointer.y = -1000; });
+  window.addEventListener("tomi-theme-change", resize);
+  window.addEventListener("mousemove", event => { pointer.x = event.clientX; pointer.y = event.clientY; }, { passive: true });
   reducedMotion.addEventListener("change", () => {
     cancelAnimationFrame(frame);
     draw();
