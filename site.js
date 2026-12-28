@@ -1,26 +1,41 @@
 const root = document.documentElement;
 const themeButton = document.querySelector(".theme-button");
 const themeIcon = themeButton?.querySelector("img");
-const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
-function setTheme(theme, save = false) {
+// Light between 7am and 7pm, dark outside those hours, on the visitor's clock.
+// A manual toggle overrides the schedule for the browsing session only, so the
+// next visit follows the clock again.
+function scheduledTheme() {
+  const hour = new Date().getHours();
+  return hour < 7 || hour >= 19 ? "dark" : "light";
+}
+function manualTheme() {
+  try { return sessionStorage.getItem("tomi-theme"); } catch { return null; }
+}
+
+function setTheme(theme, remember = false) {
   root.dataset.doopTheme = theme;
   if (themeButton) themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
   if (themeIcon) themeIcon.src = `/icons/${theme === "dark" ? "moon" : "sun"}.svg`;
-  window.dispatchEvent(new Event("tomi-theme-change"));
-  if (save) {
-    try { localStorage.setItem("tomi-theme", theme); localStorage.setItem("tomi-home-theme", theme); } catch {}
+  if (remember) {
+    try { sessionStorage.setItem("tomi-theme", theme); } catch {}
   }
+  window.dispatchEvent(new Event("tomi-theme-change"));
 }
 
-setTheme(root.dataset.doopTheme || "light");
+setTheme(manualTheme() || scheduledTheme());
 themeButton?.addEventListener("click", () => {
   setTheme(root.dataset.doopTheme === "dark" ? "light" : "dark", true);
 });
-themeMedia.addEventListener("change", event => {
-  try {
-    if (!localStorage.getItem("tomi-theme")) setTheme(event.matches ? "dark" : "light");
-  } catch {}
+function reconcileTheme() {
+  if (manualTheme()) return;
+  const next = scheduledTheme();
+  if (root.dataset.doopTheme !== next) setTheme(next);
+}
+setInterval(reconcileTheme, 60000);
+window.addEventListener("focus", reconcileTheme);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) reconcileTheme();
 });
 
 const time = document.getElementById("sydney-time");

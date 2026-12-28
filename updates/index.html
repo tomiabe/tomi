@@ -33,7 +33,7 @@
 <link rel="alternate" type="application/rss+xml" title="Tomi Abe updates" href="https://tomiabe.com/rss.xml">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>try{const t=localStorage.getItem("tomi-theme")||localStorage.getItem("tomi-home-theme");document.documentElement.dataset.doopTheme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.doopTheme="light"}</script>
+<script>(function(){var t;try{t=sessionStorage.getItem("tomi-theme")}catch(e){t=null}if(t!=="dark"&&t!=="light"){var h=new Date().getHours();t=h<7||h>=19?"dark":"light"}document.documentElement.dataset.doopTheme=t})()</script>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
