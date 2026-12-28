@@ -60,11 +60,27 @@ function setActiveSection(id) {
   });
 }
 navLinks.forEach(link => link.addEventListener("click", () => setActiveSection(link.hash.slice(1))));
-if ("IntersectionObserver" in window) {
-  const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => { if (entry.isIntersecting) setActiveSection(entry.target.id); });
-  }, { rootMargin: "-20% 0px -60% 0px" });
-  document.querySelectorAll("main section[id]").forEach(section => sectionObserver.observe(section));
+const spySections = navLinks.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
+let spyFrame = 0;
+function updateActiveSection() {
+  spyFrame = 0;
+  const line = window.innerHeight * 0.38;
+  let current = "";
+  spySections.forEach((section, index) => {
+    const rect = section.getBoundingClientRect();
+    // The first section must actually reach the reading line, so the intro
+    // above it leaves the rail clear instead of inheriting an old state.
+    if (rect.top <= line && (index || rect.bottom > line) && window.scrollY > 8) current = section.id;
+  });
+  setActiveSection(current);
+}
+function scheduleActiveSection() {
+  if (!spyFrame) spyFrame = requestAnimationFrame(updateActiveSection);
+}
+if (spySections.length) {
+  window.addEventListener("scroll", scheduleActiveSection, { passive: true });
+  window.addEventListener("resize", scheduleActiveSection);
+  updateActiveSection();
 }
 
 const viewer = document.getElementById("photo-viewer");
