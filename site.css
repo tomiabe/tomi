@@ -212,7 +212,8 @@ html[data-doop-theme="dark"] .contact-grid img.brand-substack{filter:grayscale(1
 .collapse-bio img{display:block;width:16px;height:16px}
 html[data-doop-theme="dark"] .collapse-bio img{filter:invert(1)}
 @media(min-width:901px){
-  .theme-control{position:fixed;top:36px;right:40px;width:40px;height:40px;display:grid;place-items:center;z-index:8}
+  /* right 27px puts the 40px plate on the same vertical axis as the 46px back-to-top button at right 24px */
+  .theme-control{position:fixed;top:36px;right:27px;width:40px;height:40px;display:grid;place-items:center;z-index:8}
   .theme-button{width:100%;height:100%}
 }
 @media(max-width:900px){
