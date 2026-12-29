@@ -6,8 +6,15 @@
     <description>Updates by Tomi Abe, a creative technologist in Sydney: notes and essays on technology, culture, sustainability and the work he is making.</description>
     <language>en-au</language>
     <copyright>Copyright 2026 Tomi Abe</copyright>
-    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +1100</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +1100</lastBuildDate>
     <atom:link href="https://tomiabe.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The changing shape of creative technology</title>
+      <link>https://tomiabe.medium.com/the-changing-shape-of-creative-technology-ae5687396c0d</link>
+      <guid isPermaLink="true">https://tomiabe.medium.com/the-changing-shape-of-creative-technology-ae5687396c0d</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +1000</pubDate>
+      <description>A reflection by Tomi Abe on how the creative technologist role is evolving across products, media, production and emerging technologies.</description>
+    </item>
     <item>
       <title>Tracing my logo</title>
       <link>https://tomiabe.com/updates/tracing-my-logo/</link>
